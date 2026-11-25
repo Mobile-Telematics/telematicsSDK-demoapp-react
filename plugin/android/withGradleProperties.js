@@ -1,11 +1,5 @@
 const { withGradleProperties } = require('@expo/config-plugins');
-const {
-  COMPILE_SDK_SUPPRESS_VALUE,
-  DISABLE_COMPILE_SDK_CHECKS,
-  MIN_COMPILE_SDK,
-} = require('../constants');
-
-const SUPPRESS_KEY = 'android.suppressUnsupportedCompileSdk';
+const { MIN_COMPILE_SDK } = require('../constants');
 
 // Modern Expo prebuild templates (`apply plugin: "expo-root-project"` in the
 // root build.gradle) resolve compileSdk from a Gradle version catalog seeded
@@ -17,16 +11,12 @@ const SUPPRESS_KEY = 'android.suppressUnsupportedCompileSdk';
 // A harmless no-op on older/bare templates that declare compileSdk as a
 // literal `ext {}` value instead -- that's handled textually by
 // ./withProjectBuildGradle.js.
-//
-// Note: this deliberately does NOT set `android.kotlinVersion`. Doing so
-// raises the Kotlin stdlib/reflect on the classpath but not the Kotlin
-// compiler Expo pins to build its own modules, which breaks Expo apps (see
-// ./withProjectBuildGradle.js's ensureSkipMetadataVersionCheck for the fix
-// that actually works).
 const COMPILE_SDK_KEY = 'android.compileSdkVersion';
 
 function getProperty(modResults, key) {
-  return modResults.find((item) => item.type === 'property' && item.key === key);
+  return modResults.find(
+    (item) => item.type === 'property' && item.key === key
+  );
 }
 
 function setProperty(modResults, key, value) {
@@ -59,35 +49,19 @@ function isAtLeast(value, minParts) {
 }
 
 /**
- * Ensures android/gradle.properties has:
- *  - `android.experimental.disableCompileSdkChecks=true`, so AGP accepts
- *    com.telematicssdk:tracking:4.2.0 (which declares minCompileSdk=37 in its
- *    AAR metadata) on stable compileSdk 36. Android SDK Platform 37 is
- *    preview-channel only and cannot be installed on EAS workers, so without
- *    this every remote Android build fails even though the SDK itself uses no
- *    API 37 class or resource. See ../constants.js for the full rationale.
- *  - `android.compileSdkVersion` at least 36, the gradle.properties override
- *    modern Expo prebuild templates read into their version catalog (see
- *    comment above). An existing value that already satisfies the minimum is
- *    left alone, so an app already on 37 stays on 37.
- *  - `android.suppressUnsupportedCompileSdk=37.0` ONLY when the app is on
- *    compileSdk 37 or higher, since AGP 8.12 warns about 37 but supports 36
- *    natively.
+ * Ensures `android.compileSdkVersion` in android/gradle.properties is at least
+ * MIN_COMPILE_SDK (37), the gradle.properties override modern Expo prebuild
+ * templates read into their version catalog (see comment above). Expo SDK 58
+ * already resolves 37 from React Native 0.88, so this only acts when an app
+ * pins a lower value. An existing value that satisfies the minimum is left
+ * alone.
  */
 function withTelematicsGradleProperties(config) {
   return withGradleProperties(config, (config) => {
-    setProperty(config.modResults, DISABLE_COMPILE_SDK_CHECKS, 'true');
-
     const compileSdkProp = getProperty(config.modResults, COMPILE_SDK_KEY);
-    if (!compileSdkProp || !isAtLeast(compileSdkProp.value, [MIN_COMPILE_SDK])) {
+    if (compileSdkProp && !isAtLeast(compileSdkProp.value, [MIN_COMPILE_SDK])) {
       setProperty(config.modResults, COMPILE_SDK_KEY, String(MIN_COMPILE_SDK));
     }
-
-    const resolvedCompileSdk = getProperty(config.modResults, COMPILE_SDK_KEY);
-    if (resolvedCompileSdk && isAtLeast(resolvedCompileSdk.value, [37])) {
-      setProperty(config.modResults, SUPPRESS_KEY, COMPILE_SDK_SUPPRESS_VALUE);
-    }
-
     return config;
   });
 }

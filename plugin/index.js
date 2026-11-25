@@ -4,7 +4,6 @@ const withTelematicsAppDelegate = require('./ios/withAppDelegate');
 const withTelematicsSceneDelegate = require('./ios/withSceneDelegate');
 const withTelematicsInfoPlist = require('./ios/withInfoPlist');
 const withTelematicsPodfile = require('./ios/withPodfile');
-const withTelematicsPodfileSpmCleanup = require('./ios/withPodfileSpmCleanup');
 // TEMPORARY (pre-release 3.2.0): TelematicsSDK 7.3.0-rc10 ships vendored in
 // ios/Frameworks, and CocoaPods embeds it like any other pod framework, so the
 // SPM app-target fix must NOT run: it would attach the remote 7.2.0 package to
@@ -18,6 +17,26 @@ const withTelematicsAppBuildGradle = require('./android/withAppBuildGradle');
 const withTelematicsMainApplication = require('./android/withMainApplication');
 
 const pkg = require('../package.json');
+const { MIN_EXPO_SDK } = require('./constants');
+
+/**
+ * Fails fast on Expo SDKs older than MIN_EXPO_SDK (58). Older templates are
+ * not scene-based on iOS (Xcode 27 apps must adopt UIScene or iOS terminates
+ * them at launch) and build Android on AGP 8, which the native SDK's
+ * dependencies are outgrowing. `config.sdkVersion` is filled in from the
+ * installed `expo` package; when it is absent nothing is checked.
+ */
+function assertSupportedExpoSdk(config) {
+  const major = parseInt(String(config.sdkVersion || '').split('.')[0], 10);
+  if (Number.isInteger(major) && major < MIN_EXPO_SDK) {
+    throw new Error(
+      `[react-native-telematics] ${pkg.name} ${pkg.version} requires Expo SDK ${MIN_EXPO_SDK} or newer ` +
+        `(React Native 0.88+), but this project uses Expo SDK ${config.sdkVersion}. ` +
+        'Expo SDK 58 is the first with a scene-based iOS template, which apps built with Xcode 27 ' +
+        'need to launch on iOS 27, and with Android Gradle Plugin 9. See README "Version compatibility".'
+    );
+  }
+}
 
 /**
  * Expo config plugin for react-native-telematics.
@@ -29,30 +48,24 @@ const pkg = require('../package.json');
  * iOS:
  *  - AppDelegate: `import TelematicsSDK`, SDK init in
  *    `application(_:didFinishLaunchingWithOptions:)`, and the
- *    application-level lifecycle forwards.
- *  - SceneDelegate (scene-based projects only): the three scene lifecycle
- *    forwards, in place of the AppDelegate-level ones.
+ *    application-level forwards (background URL session, memory warning,
+ *    will-terminate, background fetch).
+ *  - SceneDelegate: the three scene lifecycle forwards. The project must be
+ *    scene-based (Expo SDK 58+); otherwise prebuild fails with an explanation.
  *  - Info.plist: UIBackgroundModes, BGTaskSchedulerPermittedIdentifiers, and
  *    (unless skipped) the three usage description strings.
  *  - Podfile: `use_frameworks! :linkage => :dynamic`. (With the SPM build of
  *    the SDK there is also a `post_install` hook that attaches the
  *    TelematicsSDK Swift package product to the app target, see
  *    plugin/ios/withPodfileSpmAppTarget.js; it is switched off while the
- *    pre-release ships the SDK as a vendored xcframework, and
- *    ./ios/withPodfileSpmCleanup.js removes it from projects prebuilt by
- *    3.1.x without --clean.)
+ *    pre-release ships the SDK as a vendored xcframework.)
  *
  * Android:
  *  - MainApplication: `TelematicsSdkInitializer.initialize(this)` right after
  *    `super.onCreate()`, so the SDK is initialized on every process start,
  *    including ones where the system starts the tracking service with no JS.
- *  - gradle.properties: `android.experimental.disableCompileSdkChecks=true`
- *    and compileSdk >= 36 (`android.suppressUnsupportedCompileSdk=37.0` only
- *    for apps already on 37); see plugin/android/withGradleProperties.js.
- *  - root build.gradle: an `allprojects` block that
- *    makes every Kotlin compile task skip its metadata-version check (needed
- *    because the SDK brings a newer Kotlin stdlib than the Kotlin compiler
- *    Expo pins for its own modules; see plugin/android/withProjectBuildGradle.js).
+ *  - gradle.properties / root build.gradle: compileSdk at least 37 when an
+ *    app pins a lower value (Expo SDK 58 already uses 37).
  *  - app/build.gradle: the Telematics Maven repository (the local one in
  *    android/maven during the 3.2.0 pre-release), core library
  *    desugaring, and the netty packaging excludes.
@@ -73,13 +86,13 @@ const pkg = require('../package.json');
  *   those are not user-facing permission strings.
  */
 function withTelematicsSDK(config, options = {}) {
+  assertSupportedExpoSdk(config);
+
   config = withTelematicsAppDelegate(config);
   config = withTelematicsSceneDelegate(config);
   config = withTelematicsInfoPlist(config, options);
   config = withTelematicsPodfile(config);
   // config = withTelematicsPodfileSpmAppTarget(config); // TEMPORARY, see require above
-  // TEMPORARY: undo the 3.1.x SPM fix on projects prebuilt without --clean.
-  config = withTelematicsPodfileSpmCleanup(config);
 
   config = withTelematicsGradleProperties(config);
   config = withTelematicsProjectBuildGradle(config);

@@ -13,12 +13,11 @@ const {
 const INIT_MARKER = 'RPEntry.initializeSDK()';
 const HANDLE_BG_SESSION_MARKER =
   'RPEntry.instance.application(application, handleEventsForBackgroundURLSession:';
-const MEMORY_WARNING_MARKER = 'RPEntry.instance.applicationDidReceiveMemoryWarning(application)';
-const WILL_TERMINATE_MARKER = 'RPEntry.instance.applicationWillTerminate(application)';
+const MEMORY_WARNING_MARKER =
+  'RPEntry.instance.applicationDidReceiveMemoryWarning(application)';
+const WILL_TERMINATE_MARKER =
+  'RPEntry.instance.applicationWillTerminate(application)';
 const PERFORM_FETCH_MARKER = 'RPEntry.instance.application(application) {';
-const APP_LEVEL_BACKGROUND_MARKER = 'RPEntry.instance.applicationDidEnterBackground(application)';
-const APP_LEVEL_FOREGROUND_MARKER = 'RPEntry.instance.applicationWillEnterForeground(application)';
-const APP_LEVEL_ACTIVE_MARKER = 'RPEntry.instance.applicationDidBecomeActive(application)';
 
 // Matches `func application(_ application: UIApplication, didFinishLaunchingWithOptions ...) -> Bool {`
 // across the single- or multi-line signatures Expo/RN templates use, ending on
@@ -32,12 +31,10 @@ const DID_FINISH_LAUNCHING_REGEX =
  * AppDelegate-level lifecycle methods (background URL session, memory
  * warning, will-terminate, background fetch).
  *
- * Also adds `applicationDidBecomeActive` / `applicationWillEnterForeground` /
- * `applicationDidEnterBackground` here, but ONLY when the project has no
- * SceneDelegate -- those three are not called by iOS on scene-based apps, so
- * on a scene-based project they belong on SceneDelegate instead (see
- * ./withSceneDelegate.js). The two mods share the same detection logic so
- * exactly one of them injects that trio, never both.
+ * The active/foreground/background forwards live on SceneDelegate (see
+ * ./withSceneDelegate.js): the package requires a scene-based project (Expo
+ * SDK 58+), and iOS does not call the app-level equivalents on one. A project
+ * that is not scene-based fails prebuild with an explanation.
  */
 function withTelematicsAppDelegate(config) {
   return withAppDelegate(config, (config) => {
@@ -52,7 +49,15 @@ function withTelematicsAppDelegate(config) {
 
     let contents = config.modResults.contents;
     const platformProjectRoot = config.modRequest.platformProjectRoot;
-    const sceneBased = usesSceneDelegate(platformProjectRoot);
+    if (!usesSceneDelegate(platformProjectRoot)) {
+      throw new Error(
+        '[react-native-telematics] This iOS project is not scene-based (no SceneDelegate.swift and ' +
+          'no UIApplicationSceneManifest in Info.plist). react-native-telematics requires the UIScene ' +
+          'life cycle: apps built with Xcode 27 (iOS 27 SDK) must adopt it or iOS terminates them at ' +
+          'launch, and the SDK takes its lifecycle callbacks from SceneDelegate. Expo SDK 58 and newer ' +
+          'generate a scene-based project; upgrade to Expo SDK 58+. See README "iOS scene lifecycle".'
+      );
+    }
 
     contents = ensureImport(contents, 'TelematicsSDK');
 
@@ -78,7 +83,9 @@ function withTelematicsAppDelegate(config) {
     // class" error if the class itself can't be located, so a `null` here
     // (falls back to `false`) is safe -- these generated strings never get used.
     const baseClassInfo = detectInheritedBaseClass(contents, 'AppDelegate');
-    const inherits = Boolean(baseClassInfo && baseClassInfo.inheritsImplementations);
+    const inherits = Boolean(
+      baseClassInfo && baseClassInfo.inheritsImplementations
+    );
 
     const methodsToInject = [];
 
@@ -160,45 +167,12 @@ function withTelematicsAppDelegate(config) {
       );
     }
 
-    // Scene-based apps get these three on SceneDelegate instead (see withSceneDelegate.js);
-    // iOS never calls the app-level equivalents when a scene delegate is present.
-    if (!sceneBased) {
-      if (!contents.includes(APP_LEVEL_BACKGROUND_MARKER)) {
-        methodsToInject.push(
-          buildForwardMethod(
-            inherits,
-            'applicationDidEnterBackground(_ application: UIApplication)',
-            'applicationDidEnterBackground(application)',
-            'applicationDidEnterBackground(application)'
-          )
-        );
-      }
-
-      if (!contents.includes(APP_LEVEL_FOREGROUND_MARKER)) {
-        methodsToInject.push(
-          buildForwardMethod(
-            inherits,
-            'applicationWillEnterForeground(_ application: UIApplication)',
-            'applicationWillEnterForeground(application)',
-            'applicationWillEnterForeground(application)'
-          )
-        );
-      }
-
-      if (!contents.includes(APP_LEVEL_ACTIVE_MARKER)) {
-        methodsToInject.push(
-          buildForwardMethod(
-            inherits,
-            'applicationDidBecomeActive(_ application: UIApplication)',
-            'applicationDidBecomeActive(application)',
-            'applicationDidBecomeActive(application)'
-          )
-        );
-      }
-    }
-
     if (methodsToInject.length > 0) {
-      contents = insertBeforeClassClosingBrace(contents, 'AppDelegate', methodsToInject.join(''));
+      contents = insertBeforeClassClosingBrace(
+        contents,
+        'AppDelegate',
+        methodsToInject.join('')
+      );
     }
 
     config.modResults.contents = contents;

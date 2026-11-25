@@ -18,8 +18,19 @@ Pod::Spec.new do |s|
 
   install_modules_dependencies(s)
 
-  unless respond_to?(:spm_dependency, true)
-    raise "react-native-telematics requires React Native 0.83 or newer, which provides spm_dependency in react_native_pods.rb."
+  # React Native 0.88 is the minimum: its iOS template is scene-based (apps
+  # built with Xcode 27 must adopt the UIScene life cycle) and its Android
+  # toolchain is AGP 9. The version is read from the react-native package the
+  # app resolves; when it cannot be determined, nothing is checked.
+  begin
+    rn_version = Pod::Executable.execute_command(
+      'node', ['-p', "require(require.resolve('react-native/package.json', { paths: [process.cwd()] })).version"], true
+    ).strip
+    if Gem::Version.new(rn_version) < Gem::Version.new('0.88.0')
+      raise "react-native-telematics #{s.version} requires React Native 0.88 or newer, found #{rn_version}. See the README, Version compatibility."
+    end
+  rescue Pod::Informative, Errno::ENOENT, ArgumentError
+    # node unavailable or version unparsable: skip the check.
   end
 
   # TEMPORARY (pre-release 3.2.0): TelematicsSDK 7.3.0-rc10 is not published to

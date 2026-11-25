@@ -1,7 +1,7 @@
 import type { TurboModule } from 'react-native';
 import { TurboModuleRegistry } from 'react-native';
 
-import type { Double, Int32 } from 'react-native/Libraries/Types/CodegenTypes';
+import type { CodegenTypes } from 'react-native';
 
 /**
  * Native Telematics SDK TurboModule surface (React Native codegen).
@@ -47,13 +47,13 @@ export interface Spec extends TurboModule {
   /** Stops tracking manually. */
   stopManualTracking(): Promise<void>;
   /** Sets the maximum duration, in minutes, for a single persistent tracking session. */
-  setMaxPersistentTrackingInterval(minutes: Int32): Promise<void>;
+  setMaxPersistentTrackingInterval(minutes: CodegenTypes.Int32): Promise<void>;
   /** Returns the maximum duration, in minutes, for a single persistent tracking session. */
-  getMaxPersistentTrackingInterval(): Promise<Double>;
+  getMaxPersistentTrackingInterval(): Promise<CodegenTypes.Double>;
   /** Sets whether tracking runs in standard or persistent mode. */
-  setTrackingMode(trackingMode: Int32): Promise<void>;
+  setTrackingMode(trackingMode: CodegenTypes.Int32): Promise<void>;
   /** Returns the current tracking mode. */
-  getTrackingMode(): Promise<Int32>;
+  getTrackingMode(): Promise<CodegenTypes.Int32>;
   /** Returns current automatic and manual tracking availability state. */
   getTrackingState(): Promise<Object>;
 
@@ -61,7 +61,7 @@ export interface Spec extends TurboModule {
   /** Triggers upload of locally stored, unsent trips if any. */
   uploadUnsentTrips(): Promise<void>;
   /** Returns the number of unsent trips currently stored locally. */
-  getUnsentTripCount(): Promise<Double>;
+  getUnsentTripCount(): Promise<CodegenTypes.Double>;
 
   // Heartbeats
   /** Sends a custom heartbeat with an application-defined reason. */
@@ -86,7 +86,7 @@ export interface Spec extends TurboModule {
 
   // Accidents / RTLD
   /** Sets accident detection sensitivity (enum value). */
-  setAccidentDetectionSensitivity(value: Int32): Promise<void>;
+  setAccidentDetectionSensitivity(value: CodegenTypes.Int32): Promise<void>;
   /** Enables or disables accident detection. */
   setAccidentDetectionEnabled(enable: boolean): Promise<void>;
   /** Returns whether accident detection is enabled. */
@@ -105,8 +105,8 @@ export interface Spec extends TurboModule {
   // Speed violations — flattened params to avoid C++ struct on iOS
   /** Enables speed limit monitoring and configures speed violation parameters. */
   registerSpeedViolations(
-    speedLimitKmH: Double,
-    speedLimitTimeout: Int32
+    speedLimitKmH: CodegenTypes.Double,
+    speedLimitTimeout: CodegenTypes.Int32
   ): Promise<void>;
 
   // iOS-only
@@ -127,9 +127,9 @@ export interface Spec extends TurboModule {
   /** Asks the SDK to refetch its configuration; resolves whether the fetch was queued. */
   refreshSdkConfig(): Promise<boolean>;
   /** Returns the number of heartbeats stored by the SDK. */
-  getHeartbeatsCount(): Promise<Int32>;
+  getHeartbeatsCount(): Promise<CodegenTypes.Int32>;
   /** Returns the last heartbeats sync time in epoch ms, or null. */
-  getLastHeartbeatsSyncDate(): Promise<Double | null>;
+  getLastHeartbeatsSyncDate(): Promise<CodegenTypes.Double | null>;
   /** iOS only: returns whether current location accuracy is insufficient. */
   isWrongAccuracyState(): Promise<boolean>;
   /** iOS only: requests "Always" location permission from the system. */
@@ -157,7 +157,7 @@ export interface Spec extends TurboModule {
   /** Registers an event listener on the native side. */
   addListener(eventName: string): void;
   /** Removes event listeners on the native side. */
-  removeListeners(count: Double): void;
+  removeListeners(count: CodegenTypes.Double): void;
 }
 
 export default TurboModuleRegistry.get<Spec>('TelematicsSdk');

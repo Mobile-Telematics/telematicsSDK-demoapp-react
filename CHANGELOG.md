@@ -8,6 +8,27 @@ yet: TelematicsSDK **7.3.0-rc10** (iOS) and `com.telematicssdk:tracking`
 **4.2.0** (Android). Both ship inside the package; the switch back to the
 public SPM and Maven repositories happens once they are released.
 
+**Breaking: new minimum versions — React Native 0.88, Expo SDK 58, Xcode 27**
+- React Native 0.83–0.87 and Expo SDK 55–57 are no longer supported
+  (`peerDependencies`: `react-native >=0.88.0`).
+- iOS: TelematicsSDK 7.3.0 is built with Xcode 27, and Swift binary frameworks
+  can only be consumed by the same or a newer compiler, so apps must be built
+  with Xcode 27. Apps built with the iOS 27 SDK must adopt the UIScene life
+  cycle or iOS terminates them at launch; React Native 0.88 and Expo SDK 58 are
+  the first versions with scene-based templates.
+- Android: React Native 0.88 and Expo SDK 58 build on Android Gradle Plugin
+  9.2.1, Gradle 9.4.1 and `compileSdk 37` (now on the stable SDK channel).
+  React Native 0.83–0.86 are tied to AGP 8, while AndroidX libraries the SDK
+  depends on are moving to AGP 9.1+.
+- Removed the workarounds that only older versions needed: the `compileSdk 36`
+  build with `android.experimental.disableCompileSdkChecks`, the Kotlin
+  `-Xskip-metadata-version-check` block, the app-level iOS lifecycle forwards
+  for apps without a SceneDelegate, and the Expo SDK 57 scene opt-in handling.
+- The Expo config plugin now stops `expo prebuild` with an explanation on Expo
+  SDK older than 58 or on a project that is not scene-based; the iOS pod checks
+  the React Native version.
+- The example app moved to React Native 0.88.1.
+
 **Native SDKs**
 - iOS: TelematicsSDK 7.3.0-rc10 is vendored as
   `ios/Frameworks/TelematicsSDK.xcframework` instead of being pulled with
@@ -15,8 +36,7 @@ public SPM and Maven repositories happens once they are released.
   config plugin no longer adds the SPM app-target fix to the Podfile, which
   would otherwise attach the old remote package and put two copies of
   TelematicsSDK into the app. **Expo projects upgrading from 3.1.x should run
-  `npx expo prebuild --clean`**; without it the plugin removes the 3.1.x
-  Podfile block and the package reference on the next `pod install`.
+  `npx expo prebuild --clean`.**
 - Android: `tracking:4.2.0` ships as a local Maven repository in
   `android/maven`. The host app must declare it (see README, Android step 2);
   the Expo config plugin does this for you in place of the S3 repository.

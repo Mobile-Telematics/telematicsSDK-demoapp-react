@@ -92,6 +92,7 @@ android {
     ndkVersion rootProject.ext.ndkVersion
     compileSdk rootProject.ext.compileSdkVersion
 
+    buildToolsVersion rootProject.ext.buildToolsVersion
     namespace "com.example.reactnativetelematicssdk"
     defaultConfig {
         applicationId "com.example.reactnativetelematicssdk"
@@ -157,8 +158,6 @@ dependencies {
     implementation("com.facebook.react:react-android")
 
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
-    implementation(platform("org.jetbrains.kotlin:kotlin-bom:2.3.21"))
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.3.21")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

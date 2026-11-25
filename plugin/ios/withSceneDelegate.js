@@ -1,6 +1,9 @@
 const fs = require('fs');
 const { withDangerousMod } = require('@expo/config-plugins');
-const { usesSceneDelegate, findSceneDelegatePath } = require('./sceneDetection');
+const {
+  usesSceneDelegate,
+  findSceneDelegatePath,
+} = require('./sceneDetection');
 const {
   ensureImport,
   insertBeforeClassClosingBrace,
@@ -9,8 +12,10 @@ const {
 } = require('./swiftMerge');
 
 const SCENE_ACTIVE_MARKER = 'RPEntry.instance.sceneDidBecomeActive(scene)';
-const SCENE_FOREGROUND_MARKER = 'RPEntry.instance.sceneWillEnterForeground(scene)';
-const SCENE_BACKGROUND_MARKER = 'RPEntry.instance.sceneDidEnterBackground(scene)';
+const SCENE_FOREGROUND_MARKER =
+  'RPEntry.instance.sceneWillEnterForeground(scene)';
+const SCENE_BACKGROUND_MARKER =
+  'RPEntry.instance.sceneDidEnterBackground(scene)';
 
 /**
  * Forwards `sceneDidBecomeActive` / `sceneWillEnterForeground` /
@@ -18,10 +23,8 @@ const SCENE_BACKGROUND_MARKER = 'RPEntry.instance.sceneDidEnterBackground(scene)
  *
  * `withAppDelegate` cannot reach SceneDelegate.swift (it is a different file,
  * and Expo config-plugins has no dedicated SceneDelegate mod), so this uses
- * `withDangerousMod` to read/write it directly. No-ops entirely on
- * non-scene-based projects -- see ./withAppDelegate.js, which injects the
- * app-level equivalents there instead. Detection is shared between the two
- * mods so exactly one of them ever adds this trio.
+ * `withDangerousMod` to read/write it directly. Non-scene-based projects are
+ * not supported and fail with an explanation (Expo SDK 58+ is scene-based).
  */
 function withTelematicsSceneDelegate(config) {
   return withDangerousMod(config, [
@@ -30,18 +33,21 @@ function withTelematicsSceneDelegate(config) {
       const platformProjectRoot = config.modRequest.platformProjectRoot;
 
       if (!usesSceneDelegate(platformProjectRoot)) {
-        return config;
+        throw new Error(
+          '[react-native-telematics] This iOS project is not scene-based (no SceneDelegate.swift and ' +
+            'no UIApplicationSceneManifest in Info.plist). react-native-telematics requires the UIScene ' +
+            'life cycle: apps built with Xcode 27 (iOS 27 SDK) must adopt it or iOS terminates them at ' +
+            'launch, and the SDK takes its lifecycle callbacks from SceneDelegate. Expo SDK 58 and newer ' +
+            'generate a scene-based project; upgrade to Expo SDK 58+. See README "iOS scene lifecycle".'
+        );
       }
 
       const sceneDelegatePath = findSceneDelegatePath(platformProjectRoot);
       if (!sceneDelegatePath) {
         // Info.plist declares a scene manifest but there is no SceneDelegate.swift
-        // to inject into. The known cause is the Expo SDK 57 scene opt-in through
-        // expo-build-properties: Expo then wires up its own built-in
-        // EXExpoAppSceneDelegate and generates no SceneDelegate.swift.
-        //
-        // Falling back to the AppDelegate-level forwards would be worse than
-        // failing: iOS does not call those on a scene-based app, so tracking
+        // to inject into, e.g. a project that relies on a framework-provided scene
+        // delegate. Falling back to the AppDelegate-level forwards would be worse
+        // than failing: iOS does not call those on a scene-based app, so tracking
         // would degrade silently with nothing to point at.
         throw new Error(
           '[react-native-telematics] This project declares UIApplicationSceneManifest in ' +
@@ -49,16 +55,9 @@ function withTelematicsSceneDelegate(config) {
             'The SDK needs sceneDidBecomeActive / sceneWillEnterForeground / sceneDidEnterBackground, ' +
             'and iOS does not deliver the app-level equivalents once an app is scene-based, so they ' +
             'cannot be used instead.\n\n' +
-            'If you opted into the iOS scene lifecycle on Expo SDK 57 through expo-build-properties, ' +
-            'Expo uses its built-in scene delegate and generates no SceneDelegate.swift. Add one next ' +
-            'to AppDelegate.swift and point the scene manifest at it:\n\n' +
-            '    internal import Expo\n\n' +
-            '    @objc(SceneDelegate)\n' +
-            '    class SceneDelegate: ExpoAppSceneDelegate {}\n\n' +
-            'then set UISceneDelegateClassName to "$(PRODUCT_MODULE_NAME).SceneDelegate". ' +
-            'On Expo SDK 58 and newer, expo prebuild generates SceneDelegate.swift itself and this ' +
-            'plugin picks it up with no extra work. See the README section on the iOS scene ' +
-            'lifecycle for the per-SDK details.'
+            'Add a SceneDelegate.swift next to AppDelegate.swift and point UISceneDelegateClassName ' +
+            'at it. Expo SDK 58 and newer generate one with expo prebuild; see the README section ' +
+            'on the iOS scene lifecycle.'
         );
       }
 
@@ -73,7 +72,9 @@ function withTelematicsSceneDelegate(config) {
       // like AppDelegate's ExpoAppDelegate/RCTAppDelegate case -- handle it the
       // same way even though no such base class is known to ship today.
       const baseClassInfo = detectInheritedBaseClass(contents, 'SceneDelegate');
-      const inherits = Boolean(baseClassInfo && baseClassInfo.inheritsImplementations);
+      const inherits = Boolean(
+        baseClassInfo && baseClassInfo.inheritsImplementations
+      );
 
       const methodsToInject = [];
 

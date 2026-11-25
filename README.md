@@ -9,46 +9,51 @@ A React Native wrapper for tracking the person's driving behavior such as speedi
 > [Getting started > Android](#android), step 2). See
 > [CHANGELOG](CHANGELOG.md) for the API changes.
 
-## Version 3.2.0 compatibility
+## Version compatibility
 
 ---
 
-Checked for the 3.2.0 pre-release with Xcode 27.2 (iOS 27.2 simulator) and an
-Android API 34 emulator. "Builds" means a Release build from a fresh
-`expo prebuild --clean` of a blank app with this package installed from the
-packed tarball.
+| | Minimum |
+| --- | --- |
+| React Native | **0.88** |
+| Expo SDK | **58** |
+| Xcode | **27** |
+| iOS deployment target | 15.1 |
+| Android | Android Gradle Plugin 9 (9.2.1 with React Native 0.88), Gradle 9.4.1, `compileSdk 37`, `minSdk 24` |
 
-| React Native | Expo SDK | AGP | iOS | Android |
-| --- | --- | --- | --- | --- |
-| `0.83.10` | 55 | 8.12.0 | builds; does not launch on iOS 27 (see below) | release builds |
-| `0.85.3` | 56 | 8.12.0 | builds; does not launch on iOS 27 (see below) | release builds |
-| `0.86.3` | 57 | 8.12.0 | builds; does not launch on iOS 27 (see below) | release builds |
-| `0.88.1` | 58 | 9.2.1 | builds and launches | release builds with R8 (the template default); runs, SDK config fetched |
-| `0.86.0` | bare (example app) | 8.12.0 | runs (Metro, new architecture); new APIs exercised | debug and release run on the emulator; new APIs exercised |
+- iOS native SDK: `7.3.0-rc10` (vendored xcframework)
+- Android native SDK: `com.telematicssdk:tracking:4.2.0` (local Maven
+  repository in the package)
 
-**Expo SDK 55–57 and Xcode 27.** These Expo templates are not scene-based.
-Apps built with the iOS 27 SDK must adopt the UIScene lifecycle, so on iOS 27
-they stop at launch with "UIScene life cycle is required for apps built with
-this SDK". This comes from the templates, not from this package. Build them
-with Xcode 26, or move the app to the scene lifecycle (see [iOS scene
-lifecycle](#ios-scene-lifecycle)).
+**Why these minimums.** 3.2.0 drops React Native 0.83–0.87 and Expo SDK 55–57:
 
-Android builds need **no preview-channel SDK component** (verified for 3.1.2
-by building against an Android SDK installation with Platform 37 removed,
-which is what hosted CI workers such as EAS look like). See the `compileSdk`
-step of the checklist under [Getting started > Android](#android).
+- **iOS: Xcode 27 and the UIScene life cycle.** TelematicsSDK 7.3.0 is built
+  with Xcode 27 (Swift 6.4). Swift binary frameworks can only be used by the
+  same or a newer compiler, so the app must also be built with Xcode 27, and
+  apps built with the iOS 27 SDK must adopt the UIScene life cycle, or iOS
+  terminates them at launch ("UIScene life cycle is required for apps built
+  with this SDK"). React Native 0.88 and Expo SDK 58 are the first versions
+  whose templates are scene-based. See [iOS scene
+  lifecycle](#ios-scene-lifecycle).
+- **Android: Android Gradle Plugin 9.** React Native 0.83–0.86 are tied to
+  AGP 8 (the React Native Gradle plugin of those versions does not work on
+  AGP 9), while current AndroidX libraries the native SDK depends on, such as
+  Compose 1.12, already require AGP 9.1 or newer. React Native 0.87+ and Expo
+  SDK 58 build on AGP 9.2.1, Gradle 9.4.1 and `compileSdk 37`. Android SDK
+  Platform 37 is on the stable channel, so hosted CI workers (EAS and
+  similar) can build it.
 
-- iOS native SDK: `7.3.0-rc10` (vendored xcframework); iOS deployment target: `15.1`
-- Android native SDK: `4.2.0` (local Maven repository in the package); `compileSdk 36`, `minSdk 24`, and `targetSdk 36`
-- The example app uses the React Native 0.86 Android toolchain (Gradle `9.3.1`
-  and Android Gradle Plugin `8.12.0`), and validates this combination on stable
-  `compileSdk 36`.
-- `com.telematicssdk:tracking:4.2.0` brings in `kotlin-stdlib` 2.3.x, which
-  requires a Kotlin toolchain change in the host app. The required settings
-  differ depending on whether the host app is bare React Native or Expo, and
-  the two paths are **not interchangeable**: see the Kotlin toolchain step of
-  the checklist under [Getting started > Android](#android) for the exact
-  settings and the error messages you get if you use the wrong ones.
+The Expo config plugin stops `expo prebuild` with an explanatory error on Expo
+SDK older than 58 or on a project that is not scene-based, and the iOS pod
+checks the React Native version.
+
+**Verified for 3.2.0** with Xcode 27.2 (iOS 27.2 simulator) and an Android API
+34 emulator:
+
+| Project | iOS | Android |
+| --- | --- | --- |
+| Example app, bare React Native 0.88.1 (Metro, new architecture) | runs; SDK config fetched from the server | debug and release run; new APIs exercised |
+| Blank Expo SDK 58 app (React Native 0.88.1), package installed from the packed tarball | Release builds and launches | release with R8 (the template default) builds and runs; SDK config fetched |
 
 The Android permission-wizard activity is supplied by the plugin manifest and is
 merged automatically by React Native autolinking. Do not declare it in the host
@@ -70,10 +75,9 @@ Here you can find short video guides, how to add React Native Telematics SDK to 
 
 react-native-telematics supports two integration paths, depending on how your
 app manages its native `ios`/`android` projects. Pick the one that matches
-your project before following any instructions below: the two paths are **not
-interchangeable**, and following the bare React Native Android Kotlin
-instructions on an Expo project breaks the build (see the Kotlin toolchain
-step under [Getting started > Android](#android)).
+your project before following any instructions below: on the Expo path the
+config plugin applies the native changes for you, on the bare path you make
+them by hand.
 
 - **Expo (CNG / `expo prebuild`)**: your `ios`/`android` folders are generated
   by `expo prebuild` and are not meant to be edited by hand; they are wiped
@@ -119,16 +123,12 @@ edited directly, is on the bare React Native path.
    Use `npx expo prebuild --clean` to regenerate `ios`/`android` from scratch,
    for example after upgrading the package or changing plugin options.
 
-   **Upgrading from 3.1.x to the 3.2.0 pre-release: use `--clean`.** 3.1.x
-   attached the TelematicsSDK Swift package to the app target; 3.2.0 vendors
-   the SDK instead, and both together put two TelematicsSDK frameworks into the
-   app. `--clean` regenerates `ios/` without it. Without `--clean`, 3.2.0
-   removes the 3.1.x Podfile block and deletes the package from the app
-   project on the next `pod install`.
+   **Upgrading from 3.1.x: use `--clean`.** 3.1.x attached the TelematicsSDK
+   Swift package to the app target; 3.2.0 vendors the SDK instead.
 
-   iOS 26 and newer require apps to adopt the UIScene lifecycle, and whether
-   `expo prebuild` sets this up for you depends on your Expo SDK version. See
-   [iOS scene lifecycle](#ios-scene-lifecycle) before you build for iOS.
+   Requires Expo SDK 58 or newer, whose iOS project is scene-based; the plugin
+   stops prebuild with an explanation on older SDKs. See [iOS scene
+   lifecycle](#ios-scene-lifecycle).
 
 4. Run the app on each platform:
 
@@ -165,20 +165,15 @@ edited directly, is on the bare React Native path.
    cd ios && pod install
    ```
 
-3. Apply the Android host settings: the Maven repository, `compileSdk` and
-   `android.experimental.disableCompileSdkChecks=true`, Kotlin toolchain,
-   desugaring, and packaging excludes. Follow the consolidated checklist in
-   [Getting started > Android](#android).
-
-   Bare apps must add every one of these by hand -- the [Expo config
-   plugin](#expo-config-plugin) does not run outside Expo. The one most easily
-   missed is the `gradle.properties` line above; without it the build stops
-   with *"Dependency 'com.telematicssdk:tracking:4.2.0' requires libraries and
-   applications that depend on it to compile against version 37 or later of the
-   Android APIs"*.
+3. Apply the Android host settings: the Maven repository, core library
+   desugaring, packaging excludes, and the SDK initialization in
+   `MainApplication`. Follow the consolidated checklist in [Getting started >
+   Android](#android). Bare apps must add these by hand; the [Expo config
+   plugin](#expo-config-plugin) does not run outside Expo.
 
 4. Apply the iOS `Info.plist` keys and add the lifecycle handlers to your
-   AppDelegate (and SceneDelegate, if your app uses one). Follow [Getting
+   AppDelegate and SceneDelegate (the app must be scene-based; React Native
+   0.88's template is). Follow [Getting
    started > iOS](#ios) and [Lifecycle handlers](#lifecycle-handlers).
    `RPEntry.initializeSDK()` must be the first SDK call your app makes;
    skipping it crashes the app at launch, see the warning in [Lifecycle
@@ -479,7 +474,7 @@ Remove from your app AndroidManifest.xml line:
     android:allowBackup="true"
 ```
 
-Version 3.1.2 brings the Android SDK transitively through the React Native
+Version 3.2.0 brings the Android SDK transitively through the React Native
 plugin; do not add a separate `com.telematicssdk:tracking` dependency to the
 host app. Complete the following checklist in the host app's Gradle files.
 None of these settings are inherited from the SDK's own module, so every
@@ -487,48 +482,12 @@ consuming app has to add them itself -- except where noted, the [Expo config
 plugin](#expo-config-plugin) adds each of them automatically during
 `expo prebuild`, so Expo apps that use the plugin can skip doing this by hand.
 
-1. **`compileSdk 36` or higher, plus one Gradle property.** Add this to
-   `android/gradle.properties`:
-
-   ```properties
-   android.experimental.disableCompileSdkChecks=true
-   ```
-
-   `com.telematicssdk:tracking:4.2.0` declares `minCompileSdk=37` in its AAR
-   metadata, so without this Android Gradle Plugin refuses it on `compileSdk 36`
-   with *"Dependency ... requires libraries and applications that depend on it
-   to compile against version 37 or later of the Android APIs"*.
-
-   That `37` is only the `compileSdk` the AAR happened to be built with, not
-   something it uses. Its highest transitive requirement is 36
-   (`androidx.activity 1.13.0`), its bytecode references no class added in API
-   37, and its resources stop at `values-v31`.
-
-   This matters because **Android SDK Platform 37 is preview-channel only**. It
-   can be installed locally with `sdkmanager --channel=3 "platforms;android-37"`,
-   but not on EAS or other hosted CI workers, where nothing can be installed —
-   so requiring `compileSdk 37` makes remote Android builds fail while local
-   ones succeed. Building against stable `compileSdk 36` with the property above
-   works in both places, and is verified by the example app in debug and
-   release.
-
-   Note the property relaxes the check for **every** dependency in the app, not
-   just the Telematics SDK. If another library genuinely needs a higher
-   `compileSdk`, that will surface later as a compile error instead of here.
-
-   The module follows the app's `compileSdk` by default;
-   `TelematicsSdk_compileSdkVersion` overrides it for this module alone. The
-   build stops with a clear error if the resolved value is below 36, or if it
-   is below 37 without the property set. Keep `minSdk` at 24
-   or higher; `targetSdk 36` is the version used by the example and can be
-   raised independently. The Expo config plugin sets both the `compileSdk` and
-   the property for you.
-
-   If you would rather stay on `compileSdk 37`, that still works: install the
-   platform from the preview channel, set the app's `compileSdk` to 37 (or
-   `TelematicsSdk_compileSdkVersion=37` for this module alone), and set
-   `android.suppressUnsupportedCompileSdk=37.0`, since AGP 8.12 warns for 37.
-   Remote builds will then need the platform available on the worker.
+1. **`compileSdk 37`.** `com.telematicssdk:tracking:4.2.0` declares
+   `minCompileSdk=37`. React Native 0.88 and Expo SDK 58 already build on 37,
+   so there is normally nothing to change. The module follows the app's
+   `compileSdk`; `TelematicsSdk_compileSdkVersion` overrides it for this module
+   alone, and the build stops with a clear error below 37. Keep `minSdk` at 24
+   or higher.
 
 2. **Telematics Maven repository**, in `android/app/build.gradle`.
 
@@ -559,48 +518,11 @@ plugin](#expo-config-plugin) adds each of them automatically during
    `maven { url = uri(file("../node_modules/react-native-telematics/android/maven")) }`.
    The Expo config plugin adds the repository to `app/build.gradle` for you.
 
-3. **Kotlin toolchain.** `com.telematicssdk:tracking:4.2.0` brings in
-   `kotlin-stdlib` 2.3.x. What to do about it depends on whether the host app
-   is bare React Native or Expo -- these two paths are **not
-   interchangeable**:
-
-   - **Bare (non-Expo) React Native apps**: set `kotlin-gradle-plugin` to
-     `2.3.21` on the root buildscript classpath, and add
-     `kotlin-bom:2.3.21` to the app module -- the BOM is required, not
-     optional: without it, the Kotlin stdlib and reflect artifacts can resolve
-     to a version older than the compiler and cause `Class 'X' was compiled
-     with an incompatible version of Kotlin` errors. The example app uses the
-     matching Kotlin Gradle Plugin and Kotlin BOM.
-   - **Expo apps**: do **not** raise the Kotlin Gradle Plugin or
-     `android.kotlinVersion`. Expo pins its own Kotlin compiler (well below
-     2.3.x) to build Expo's own modules, independent of whatever version the
-     host project declares. Raising the compiler version instead breaks
-     Expo's own modules -- verified with real builds:
-     - Expo SDK 55 fails at configuration time with: `Failed to apply plugin
-       'expo-root-project'. Can't find KSP version for Kotlin version
-       '2.3.21'. Supported versions are: 2.2.21, 2.3.1, 2.3.0, 2.2.20, ...`
-     - Expo SDK 56 gets further, then fails compiling Expo's own module with:
-       `Execution failed for task ':expo-modules-core:compileDebugKotlin' ...
-       Internal compiler error`, `Unresolved reference 'map'`, and `Module was
-       compiled with an incompatible version of Kotlin. The binary version of
-       its metadata is 2.3.0, expected version is 2.1.0.`
-
-     The fix instead is to let Expo's pinned compiler read the newer
-     metadata, by adding `-Xskip-metadata-version-check` to the Kotlin compile
-     tasks in the root `android/build.gradle`:
-
-     ```groovy
-     allprojects {
-         tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-             compilerOptions {
-                 freeCompilerArgs.add("-Xskip-metadata-version-check")
-             }
-         }
-     }
-     ```
-
-     The [Expo config plugin](#expo-config-plugin) adds this automatically
-     during `expo prebuild`; nothing to do by hand for Expo apps that use it.
+3. **Kotlin: nothing to change.** `com.telematicssdk:tracking:4.2.0` brings
+   `kotlin-stdlib` 2.3.x. The Kotlin 2.2 compiler that React Native 0.88 and
+   Expo SDK 58 use reads it as is (a Kotlin compiler reads metadata one version
+   ahead), so keep the template's Kotlin Gradle Plugin version; do not raise
+   it or add `-Xskip-metadata-version-check`.
 
 4. **Core library desugaring**, or the build fails with:
 
@@ -857,7 +779,9 @@ func application(_ application: UIApplication, performFetchWithCompletionHandler
 }
 ```
 
-If you use AppDelegate, then you have to implement next methods:
+Apps that are not scene-based would forward these from AppDelegate instead.
+3.2.0 requires a scene-based app (see [iOS scene lifecycle](#ios-scene-lifecycle)),
+so use the SceneDelegate methods below; this block is kept for reference:
 
 ```swift
 func applicationDidEnterBackground(_ application: UIApplication) {
@@ -876,7 +800,7 @@ func applicationDidBecomeActive(_ application: UIApplication) {
 }
 ```
 
-If you use SceneDelegate, then you have to implement next methods:
+Implement these in your SceneDelegate:
 
 ```swift
 func sceneDidBecomeActive(_ scene: UIScene) {
@@ -1472,7 +1396,7 @@ const autoStartEnabled = await TelematicsSdk.isAndroidAutoStartEnabled();
 
 ## Expo config plugin
 
-Version 3.1.2 ships a config plugin so Expo projects using [Continuous Native
+Version 3.2.0 ships a config plugin so Expo projects using [Continuous Native
 Generation](https://docs.expo.dev/workflow/continuous-native-generation/)
 (`expo prebuild`) get a working integration without hand-editing the
 generated `ios`/`android` directories. It automates everything described
@@ -1508,9 +1432,9 @@ All options are optional; the values above are the plugin's own defaults.
 | `locationAlwaysAndWhenInUseUsageDescription` | `string` | see above | `NSLocationAlwaysAndWhenInUseUsageDescription` |
 | `skipInfoPlistPermissions` | `boolean` | `false` | Skips adding the three usage description keys above, for apps that already manage Info.plist permission strings elsewhere (for example via another config plugin). `UIBackgroundModes` and `BGTaskSchedulerPermittedIdentifiers` are still added either way, since those aren't user-facing permission strings. |
 
-The plugin requires `@expo/config-plugins`, which every Expo project already
-has as a transitive dependency of `expo` itself; nothing extra to install in
-the common case.
+The plugin requires Expo SDK 58 or newer and `@expo/config-plugins`, which
+every Expo project already has as a transitive dependency of `expo` itself;
+nothing extra to install in the common case.
 
 ### What it does
 
@@ -1521,15 +1445,11 @@ the common case.
   `application(_:didFinishLaunchingWithOptions:)`, and adds the
   `handleEventsForBackgroundURLSession` / `applicationDidReceiveMemoryWarning`
   / `applicationWillTerminate` / `performFetchWithCompletionHandler` forwards.
-- **Scene vs. app-level lifecycle**: `applicationDidBecomeActive` /
-  `applicationWillEnterForeground` / `applicationDidEnterBackground` are not
-  called by iOS on scene-based apps. The plugin detects whether the project
-  has a `SceneDelegate.swift` (or declares `UIApplicationSceneManifest` in
-  Info.plist) and adds exactly one of the two forward sets: the three scene
-  methods on `SceneDelegate` for scene-based projects, or the three app-level
-  methods on `AppDelegate` otherwise. It never adds both. Whether a project
-  has a `SceneDelegate.swift` at all differs per Expo SDK version; see [iOS
-  scene lifecycle](#ios-scene-lifecycle) below.
+- **SceneDelegate**: adds the `sceneDidBecomeActive` /
+  `sceneWillEnterForeground` / `sceneDidEnterBackground` forwards. iOS does not
+  call the app-level equivalents on scene-based apps. A project that is not
+  scene-based (no `SceneDelegate.swift`, no `UIApplicationSceneManifest`) fails
+  prebuild with an explanation; see [iOS scene lifecycle](#ios-scene-lifecycle).
 - **Info.plist**: merges `UIBackgroundModes` (`fetch`, `location`,
   `remote-notification`) and `BGTaskSchedulerPermittedIdentifiers`
   (`sdk.damoov.apprefreshtaskid`, `sdk.damoov.appprocessingtaskid`) into
@@ -1557,28 +1477,10 @@ the common case.
 
 - `MainApplication`: adds `TelematicsSdkInitializer.initialize(this)` right
   after `super.onCreate()` (see Android step 6 under "Getting started").
-- `android/gradle.properties`: sets
-  `android.experimental.disableCompileSdkChecks=true`, so the build accepts
-  `com.telematicssdk:tracking:4.2.0` (which declares `minCompileSdk=37`) on
-  stable `compileSdk 36` — see item 1 under "Android" in "Getting started" for
-  why requiring 37 breaks EAS builds. It also sets `android.compileSdkVersion`
-  (raised to `36` if lower, left alone if already higher). On current Expo
-  prebuild templates this flows straight into the Gradle version catalog the
-  root project reads its `compileSdk` from. `android.suppressUnsupportedCompileSdk=37.0`
-  is added only when the app is already on `compileSdk 37` or higher, since AGP
-  8.12 supports 36 natively and only warns about 37.
-
-  Deliberately does **not** set `android.kotlinVersion` or otherwise raise the
-  Kotlin Gradle Plugin version -- see "Android" under "Getting started" above
-  for why that breaks Expo apps.
-- `android/build.gradle`: on older/bare templates that declare
-  `compileSdkVersion` as a literal `ext {}` value instead (rather than
-  through the version catalog above), raises it the same way. Also adds an
-  `allprojects { tasks.withType(KotlinCompile) { ... } }` block (guarded by
-  the marker comment `// react-native-telematics: skip metadata version
-  check`) that adds `-Xskip-metadata-version-check` to every Kotlin compile
-  task -- this is what actually fixes the Expo build; see "Android" under
-  "Getting started" above for the failure messages it avoids.
+- `android/gradle.properties` / `android/build.gradle`: raises
+  `compileSdk` to 37 only if the app pins a lower value (Expo SDK 58 already
+  resolves 37). Kotlin is left alone; see the Kotlin step under "Getting
+  started > Android".
 - `android/app/build.gradle`: adds the Telematics Maven repository (in the
   3.2.0 pre-release the local one shipped in the package, `android/maven`), core
   library desugaring (`compileOptions { coreLibraryDesugaringEnabled true }`
@@ -1588,62 +1490,27 @@ the common case.
 
 ### iOS scene lifecycle
 
-Starting with iOS 26, an app built against the iOS 26 or newer SDK must adopt
-the UIScene lifecycle, or UIKit terminates it at launch inside
-`__UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`. Expo's own
-guide is the reference for the general mechanics:
-[expo/fyi: ios-scene-lifecycle](https://github.com/expo/fyi/blob/main/ios-scene-lifecycle.md).
+An app built with the iOS 27 SDK (Xcode 27) must adopt the UIScene life
+cycle, or UIKit terminates it at launch inside
+`__UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`. Apple
+describes the requirement in [TN3187: Migrating to the UIKit scene-based life
+cycle](https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle).
+Because TelematicsSDK 7.3.0 is built with Xcode 27, every app using it is
+built with Xcode 27 too, so 3.2.0 requires a scene-based app:
 
-Whether your project has scene support at all, and whether `SceneDelegate.swift`
-exists for the plugin to add forwards to, depends on your Expo SDK version.
-Verified against the published templates for each SDK:
-
-| Expo SDK | Scene support | What the plugin does |
+| Project | Scene support | What to do |
 | --- | --- | --- |
-| 55, 56 | None. The generated `Info.plist` has no `UIApplicationSceneManifest`, and no `SceneDelegate.swift` is produced. | Nothing -- it adds the three app-level lifecycle forwards to AppDelegate instead. Build these with the Xcode version the SDK supports. Starting React Native from a scene is Expo's own responsibility here; reimplementing it in the plugin would be fragile. |
-| 57 | Opt-in through `expo-build-properties`. Once enabled, Expo wires up its own `EXExpoAppSceneDelegate` and generates **no** `SceneDelegate.swift`. | `expo prebuild` fails with an explanatory error (below). The SDK needs `sceneDidBecomeActive`, `sceneWillEnterForeground`, and `sceneDidEnterBackground`, and iOS stops delivering the app-level equivalents once an app is scene-based, so there is no file to add the forwards to, and falling back to the app-level methods would fail silently. |
-| 58 and newer | `expo prebuild` generates both `SceneDelegate.swift` and the scene manifest itself. | Picked up automatically, no extra work. |
-| Bare React Native | You own both delegates. | Not applicable -- see [Lifecycle handlers](#lifecycle-handlers). The example app in this repo adopts scenes, which is why it runs on current Xcode. |
-
-If you opted into the scene lifecycle on Expo SDK 57, `expo prebuild` stops
-with:
-
-```
-[react-native-telematics] This project declares UIApplicationSceneManifest in Info.plist, but no SceneDelegate.swift was found to add the scene lifecycle forwards to.
-```
-
-Add a SceneDelegate yourself, next to `AppDelegate.swift`:
-
-```swift
-internal import Expo
-
-@objc(SceneDelegate)
-class SceneDelegate: ExpoAppSceneDelegate {}
-```
-
-and point `UISceneDelegateClassName` at `$(PRODUCT_MODULE_NAME).SceneDelegate`.
-With that file present, the plugin adds the scene forwards to it
-automatically on the next `expo prebuild`.
+| Expo SDK 58 and newer | `expo prebuild` generates `SceneDelegate.swift` and the scene manifest. | Nothing; the plugin adds the scene forwards. |
+| Expo SDK 57 and older | Not scene-based by default. | Not supported; upgrade to Expo SDK 58. The plugin stops prebuild with an explanation. |
+| Bare React Native 0.88+ | The template ships `SceneDelegate.swift`. | Add the forwards from [Lifecycle handlers](#lifecycle-handlers). |
 
 ### Remote builds (EAS and other hosted CI)
 
 Nothing extra is needed: an Expo app using this plugin builds on a hosted worker
-with the same Android SDK components a stock Expo app needs. The plugin's whole
-Gradle footprint is the Telematics Maven repository, core library desugaring,
-the netty packaging excludes, `-Xskip-metadata-version-check`, and the two
-`gradle.properties` lines listed above -- no SDK platform, build-tools or NDK
-version beyond what the Expo template already pins.
-
-This matters because `com.telematicssdk:tracking:4.2.0` declares
-`minCompileSdk=37`, and Android SDK Platform 37 ships on the preview channel
-only. A developer can install it locally with
-`sdkmanager --channel=3 "platforms;android-37"`; a hosted worker cannot install
-anything, so a build that insists on 37 fails remotely while succeeding locally.
-Skipping the AAR metadata check (see the `compileSdk` step of the checklist
-under [Getting started > Android](#android)) keeps the build on stable
-`compileSdk 36`, which is what the Expo/React Native template already uses. This
-was verified for 3.1.2 by building Expo SDK 55, 56 and 57 apps against an Android SDK
-installation with Platform 37 removed.
+with the same Android SDK components a stock Expo SDK 58 app needs. Android SDK
+Platform 37 (`compileSdk 37`) is on the stable channel. The plugin's Gradle
+footprint is the Telematics Maven repository, core library desugaring and the
+netty packaging excludes.
 
 In the 3.2.0 pre-release the SDK comes from the local Maven repository inside
 the package, so the worker needs no access to the Telematics Maven repository.

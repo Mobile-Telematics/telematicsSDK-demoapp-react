@@ -81,7 +81,20 @@ const telematicsSdk = createTelematicsSdk();
 
 export default telematicsSdk;
 
-const telematicsEmitter = new NativeEventEmitter(NativeTelematicsSdk);
+// Event name -> listener arguments. Typed because React Native 0.88's
+// NativeEventEmitter checks listeners against this map.
+type TelematicsEvents = {
+  onLowPowerMode: [LowPowerModeEvent];
+  onLocationChanged: [LocationChangedEvent];
+  onTrackingStateChanged: [boolean];
+  onWrongAccuracyAuthorization: [];
+  onRtldColectedData: [];
+  onSpeedViolation: [SpeedViolationEvent];
+};
+
+const telematicsEmitter = new NativeEventEmitter<TelematicsEvents>(
+  NativeTelematicsSdk
+);
 
 /**
  * Subscribes to iOS Low Power Mode changes.
