@@ -22,7 +22,7 @@
 		</data>
 		<key>Headers/RPHFRQHelperDelegate.h</key>
 		<data>
-		smd8UN02QgRyY5oqYVI1jvnXces=
+		NuKuCWbh7WoeLkOJ/uxS5AqVies=
 		</data>
 		<key>Headers/RPSSZipArchive.h</key>
 		<data>
@@ -34,7 +34,7 @@
 		</data>
 		<key>Headers/TelematicsSDK-Swift.h</key>
 		<data>
-		+XFECMzlvYaPS0DAV3vfa4HmYPk=
+		6s4bgofCGg0eTeLoDDPTMqKKj2c=
 		</data>
 		<key>Headers/TelematicsSDK.h</key>
 		<data>
@@ -42,7 +42,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		kOsrG4mYYH3gIm9tt2ggoglbuGA=
+		HzfHVcrj1rv4Kan3U8S/ZHsoTXg=
 		</data>
 		<key>LKPointModel.momd/LKPointModel.mom</key>
 		<data>
@@ -82,11 +82,11 @@
 		</data>
 		<key>LKPointModel.momd/LKPointModel_v18.mom</key>
 		<data>
-		kwBjCZjifP2rQMbM8XXv3lWtczE=
+		os2Yy2xuzWvbmGTSIpCPfhh7aqY=
 		</data>
 		<key>LKPointModel.momd/LKPointModel_v18.omo</key>
 		<data>
-		kfsz2ff6xf0v3237MlHnJUtQbpU=
+		eJ9Rd/eqZZnTzJbPAnkuhhuHl5k=
 		</data>
 		<key>LKPointModel.momd/LKPointModel_v2.mom</key>
 		<data>
@@ -122,27 +122,27 @@
 		</data>
 		<key>LKPointModel.momd/VersionInfo.plist</key>
 		<data>
-		3fN59h49S12NDUR0bKLoPO9KcNE=
+		2o0OmSqe79rqcgMEST1ZdAmR3oM=
 		</data>
 		<key>Modules/TelematicsSDK.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		nmCIAvqiFsLrIoQOiYVucTIn+mU=
+		knTmDPivIBPc2LJNojL1Kts3R1c=
 		</data>
 		<key>Modules/TelematicsSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		/EYWvuYKMJO5HGGeoZa7kg6eDU0=
+		fW5C6wZVabfSrGDLCvcKNpjLqeU=
 		</data>
 		<key>Modules/TelematicsSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		uuoxTeZwqSGbhaQqULAZh2XJ2ws=
+		mz15wvkYIZAmKPOgdmZTHrqYWo0=
 		</data>
 		<key>Modules/TelematicsSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		/EYWvuYKMJO5HGGeoZa7kg6eDU0=
+		fW5C6wZVabfSrGDLCvcKNpjLqeU=
 		</data>
 		<key>Modules/TelematicsSDK.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<data>
-		eBZBkNlOpEljyudl9xk8oa38HvE=
+		+IHRDBmpqRq0/lQhFq9llB4D3Sg=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -191,7 +191,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			pCeqSOYBEE6SqHBsB+SSXOJ16Kdx+wAXrwG4KtZy128=
+			9xYgSJfwKju0DYNogzPtpTIgxm2OgzOUmFQiFIldBZI=
 			</data>
 		</dict>
 		<key>Headers/RPSSZipArchive.h</key>
@@ -212,7 +212,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			glYDNTyCPzlkCesLfgO+cEqqKAkpG/IkvGgmUoFg7dU=
+			ReKrTYoFr4KOEbVBanOo9SEnUgK/ZSjPunckT6yrlDw=
 			</data>
 		</dict>
 		<key>Headers/TelematicsSDK.h</key>
@@ -289,14 +289,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			o/UZorCjBSSfKKd4eiy74/rInz1vDQXjlWbO9L3cSAc=
+			6yBKu8F2maBXhotnJ/jXpbRIntGThD/pUtVDJ1WTA/g=
 			</data>
 		</dict>
 		<key>LKPointModel.momd/LKPointModel_v18.omo</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Qxd6LZgrQjegaesJ/7pP4eLarBrHvezzMvwdgtJrBMw=
+			eZey4gTYs2lY/RHBzSzJiChwwwiZZ83EvpnGL8XE8RA=
 			</data>
 		</dict>
 		<key>LKPointModel.momd/LKPointModel_v2.mom</key>
@@ -359,42 +359,42 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			IeCtq7SJOJhschdGrzW/G+gt8kjOfaIoWJBIaz3EsKA=
+			gQGIfwe0ci253FiSzp8zV7jxWCYUDF7vO2mLx93yn+8=
 			</data>
 		</dict>
 		<key>Modules/TelematicsSDK.swiftmodule/arm64-apple-ios.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			WbRYUfO4imWf9FzY39fEtYwQ4EQmytoOC57LONLLScI=
+			Ij1OCEwZDV+ac9iVZy+tLtP/zkxEGK126PQUVgJiBFE=
 			</data>
 		</dict>
 		<key>Modules/TelematicsSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			trQbDWbE3+r73Q8aeJhhyOHT5o05jGmvpgTG2bbxPdk=
+			7YlEbyRtzJoy/d+iIQdMggkheYM6E8eYMBjGXSeYPyw=
 			</data>
 		</dict>
 		<key>Modules/TelematicsSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4CYbUQIGLuzlmuo9oS49tL+5k6CmBDVpJMEFweNs5Bo=
+			t47eCu1NhSLzJO4gmwJSmhF90K9CrnPyRCu3wPUxtXk=
 			</data>
 		</dict>
 		<key>Modules/TelematicsSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			trQbDWbE3+r73Q8aeJhhyOHT5o05jGmvpgTG2bbxPdk=
+			7YlEbyRtzJoy/d+iIQdMggkheYM6E8eYMBjGXSeYPyw=
 			</data>
 		</dict>
 		<key>Modules/TelematicsSDK.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			t3lFGOdllBypWhzqYmxFKDFvUA3HTmWYY6C7/0iLfHo=
+			OF09d4QZrhCWvv3iR0zcRF0lXoLkBVJdosTMhIzKMIY=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

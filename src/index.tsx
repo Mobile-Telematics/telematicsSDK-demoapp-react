@@ -48,6 +48,7 @@ export type {
   IosPermissionWizardStatusConfiguration,
   IosPermissionWizardTheme,
   SdkConfigs,
+  SdkRealTimeChannel,
   StringDictionary,
   TrackingState,
 } from './types';

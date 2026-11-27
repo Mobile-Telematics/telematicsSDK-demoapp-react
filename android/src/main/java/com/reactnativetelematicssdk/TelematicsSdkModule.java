@@ -23,6 +23,7 @@ import com.facebook.react.modules.core.DeviceEventManagerModule;
 
 import com.telematicssdk.tracking.TrackingApi;
 import com.telematicssdk.tracking.model.SdkConfig;
+import com.telematicssdk.tracking.model.SdkRealTimeChannelConfig;
 import com.telematicssdk.tracking.model.track.TrackingMode;
 import com.telematicssdk.tracking.utils.permissions.TrackingPermissionsWizardActivity;
 import com.telematicssdk.tracking.utils.permissions.TrackingPermissionsWizardThemeMode;
@@ -671,6 +672,9 @@ public class TelematicsSdkModule extends NativeTelematicsSdkSpec
     accidents.putBoolean("enabled", c.getAccidents().getEnabled());
     accidents.putBoolean("bufferRawSamplesEnabled", c.getAccidents().getEnableBufferRawSamples());
     accidents.putString("bufferRawSamplesMode", c.getAccidents().getBufferRawSamplesMode().name());
+    accidents.putBoolean("liveAccidentsDataEnabled", c.getAccidents().getLiveAccidentsDataEnabled());
+    accidents.putDouble("liveAccidentsDataLimitSecs", (double) c.getAccidents().getLiveAccidentsDataLimitSecs());
+    putRealTimeChannel(accidents, "liveAccidentsDataChannel", c.getAccidents().getChannel());
 
     WritableMap accelerometer = Arguments.createMap();
     accelerometer.putDouble("rateHz", c.getSensors().getAccelerometer().getRateHz());
@@ -693,15 +697,9 @@ public class TelematicsSdkModule extends NativeTelematicsSdkSpec
     WritableMap debug = Arguments.createMap();
     debug.putBoolean("logsEnabled", c.getDebug().getLogs().getEnabled());
 
-    SdkConfig.LiveTracking lt = c.getLiveTracking();
     WritableMap liveTracking = Arguments.createMap();
-    liveTracking.putBoolean("enabled", lt.getEnabled());
-    liveTracking.putString("endpoint", lt.getEndpoint());
-    liveTracking.putDouble("frqSec", (double) lt.getFrqSec());
-    liveTracking.putString("imei", lt.getImei());
-    liveTracking.putInt("port", lt.getPort());
-    liveTracking.putString("topic", lt.getTopic());
-    liveTracking.putInt("type", lt.getType());
+    liveTracking.putBoolean("enabled", c.getLiveTracking().getEnabled());
+    putRealTimeChannel(liveTracking, "channel", c.getLiveTracking().getChannel());
 
     WritableMap payload = Arguments.createMap();
     payload.putString("deviceId", c.getDeviceId());
@@ -721,6 +719,29 @@ public class TelematicsSdkModule extends NativeTelematicsSdkSpec
     payload.putMap("debug", debug);
     payload.putMap("liveTracking", liveTracking);
     return payload;
+  }
+
+  // The Android SDK always returns a channel object and fills it with empty
+  // values until the server sends one; iOS returns nil instead. Report both as
+  // null so JS sees the same contract: null until there is a usable channel.
+  private static void putRealTimeChannel(WritableMap target, String key, SdkRealTimeChannelConfig ch) {
+    if (ch == null || ch.getEndpoint() == null || ch.getEndpoint().trim().isEmpty()) {
+      target.putNull(key);
+      return;
+    }
+    WritableMap map = Arguments.createMap();
+    map.putString("endpoint", ch.getEndpoint());
+    map.putDouble("frqSec", (double) ch.getFrqSec());
+    map.putString("imei", ch.getImei());
+    map.putInt("port", ch.getPort());
+    String topic = ch.getTopic();
+    if (topic == null || topic.isEmpty()) {
+      map.putNull("topic");
+    } else {
+      map.putString("topic", topic);
+    }
+    map.putInt("type", ch.getType());
+    target.putMap(key, map);
   }
 
   @Override

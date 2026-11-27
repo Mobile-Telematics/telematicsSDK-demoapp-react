@@ -4,7 +4,7 @@ const withTelematicsAppDelegate = require('./ios/withAppDelegate');
 const withTelematicsSceneDelegate = require('./ios/withSceneDelegate');
 const withTelematicsInfoPlist = require('./ios/withInfoPlist');
 const withTelematicsPodfile = require('./ios/withPodfile');
-// TEMPORARY (pre-release 3.2.0): TelematicsSDK 7.3.0-rc10 ships vendored in
+// TEMPORARY (pre-release 3.2.0): TelematicsSDK 7.3.0-rc13 ships vendored in
 // ios/Frameworks, and CocoaPods embeds it like any other pod framework, so the
 // SPM app-target fix must NOT run: it would attach the remote 7.2.0 package to
 // the app target and the bundle would end up with two TelematicsSDK copies.

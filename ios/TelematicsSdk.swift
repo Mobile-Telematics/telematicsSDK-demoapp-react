@@ -1075,20 +1075,17 @@ public class TelematicsSdk: RCTEventEmitter {
   private func sdkConfigsPayload(_ c: RPSdkConfigs) -> [String: Any] {
     // Built piece by piece with explicit types: one big heterogeneous literal
     // makes the Swift type checker give up.
-    let live = c.liveTracking
     let liveTracking: [String: Any] = [
-      "enabled": live.enabled,
-      "endpoint": live.endpoint ?? NSNull(),
-      "frqSec": live.frqSec ?? NSNull(),
-      "imei": live.imei ?? NSNull(),
-      "port": live.port ?? NSNull(),
-      "topic": live.topic ?? NSNull(),
-      "type": live.type ?? NSNull(),
+      "enabled": c.liveTracking.enabled,
+      "channel": realTimeChannelPayload(c.liveTracking.channel),
     ]
     let accidents: [String: Any] = [
       "enabled": c.accidents.enabled,
       "bufferRawSamplesEnabled": c.accidents.enableBufferRawSamples,
       "bufferRawSamplesMode": accidentRawBufferModeString(c.accidents.bufferRawSamplesMode),
+      "liveAccidentsDataEnabled": c.accidents.liveAccidentsDataEnabled,
+      "liveAccidentsDataLimitSecs": c.accidents.liveAccidentsDataLimitSecs,
+      "liveAccidentsDataChannel": realTimeChannelPayload(c.accidents.liveAccidentsDataChannel),
     ]
     let sensors: [String: Any] = [
       "accelerometer": ["rateHz": c.sensors.accelerometer.rateHz],
@@ -1110,6 +1107,21 @@ public class TelematicsSdk: RCTEventEmitter {
     payload["sensors"] = sensors
     payload["debug"] = ["logsEnabled": c.debug.logs.enabled]
     payload["liveTracking"] = liveTracking
+    return payload
+  }
+
+  /// Connection parameters of a real time channel, or NSNull when the server
+  /// has not sent a usable one (the SDK keeps them all or nothing).
+  private func realTimeChannelPayload(_ channel: RPSdkRealTimeChannelConfig?) -> Any {
+    guard let channel = channel else { return NSNull() }
+    let payload: [String: Any] = [
+      "endpoint": channel.endpoint,
+      "frqSec": channel.frqSec,
+      "imei": channel.imei,
+      "port": channel.port,
+      "topic": channel.topic ?? NSNull(),
+      "type": channel.type,
+    ]
     return payload
   }
 

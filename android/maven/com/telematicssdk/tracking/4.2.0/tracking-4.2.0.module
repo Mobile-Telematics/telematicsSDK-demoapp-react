@@ -42,11 +42,11 @@
         {
           "name": "tracking-4.2.0.aar",
           "url": "tracking-4.2.0.aar",
-          "size": 5149531,
-          "sha512": "4bf411e8b2821d8eab1ebb0bc102382f4994d68a04c6188eabab15039d06cad16bd02bd38d608cb23ff64430c3945d6569a851de938b41d210087f3fbfba1259",
-          "sha256": "388b824c40ee7da2bb018587dc28443d719422ae2ead793047615f278a7bb338",
-          "sha1": "aba53c6b9612ecbb8beda58e8fdafee683f29868",
-          "md5": "f0bb685dd72250f82e141ad41dd3bbae"
+          "size": 5193273,
+          "sha512": "82ce26587f738f4e3ba235ea5140e45109a7b7a562279293f4b529456fe584feedc3dd7be591a0800adbd9a73a8879abf29c4073829b45df150d4b0e089500b5",
+          "sha256": "cbee7b1636309b4cc17f4f25dc6c1f3be293b85231fc305dcb07e7c28c31913b",
+          "sha1": "0f9503b349d9df5f631fe14cc61dd0ec84e938b4",
+          "md5": "4e1d1efaa553a924a9b7b8842d444bac"
         }
       ]
     },
@@ -201,11 +201,11 @@
         {
           "name": "tracking-4.2.0.aar",
           "url": "tracking-4.2.0.aar",
-          "size": 5149531,
-          "sha512": "4bf411e8b2821d8eab1ebb0bc102382f4994d68a04c6188eabab15039d06cad16bd02bd38d608cb23ff64430c3945d6569a851de938b41d210087f3fbfba1259",
-          "sha256": "388b824c40ee7da2bb018587dc28443d719422ae2ead793047615f278a7bb338",
-          "sha1": "aba53c6b9612ecbb8beda58e8fdafee683f29868",
-          "md5": "f0bb685dd72250f82e141ad41dd3bbae"
+          "size": 5193273,
+          "sha512": "82ce26587f738f4e3ba235ea5140e45109a7b7a562279293f4b529456fe584feedc3dd7be591a0800adbd9a73a8879abf29c4073829b45df150d4b0e089500b5",
+          "sha256": "cbee7b1636309b4cc17f4f25dc6c1f3be293b85231fc305dcb07e7c28c31913b",
+          "sha1": "0f9503b349d9df5f631fe14cc61dd0ec84e938b4",
+          "md5": "4e1d1efaa553a924a9b7b8842d444bac"
         }
       ]
     }

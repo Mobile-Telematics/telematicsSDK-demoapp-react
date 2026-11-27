@@ -4,7 +4,7 @@ A React Native wrapper for tracking the person's driving behavior such as speedi
 
 > **3.2.0 is a pre-release.** It is built on native SDKs that are not
 > published yet and ships them inside the package: TelematicsSDK
-> **7.3.0-rc10** on iOS (`ios/Frameworks/TelematicsSDK.xcframework`) and
+> **7.3.0-rc13** on iOS (`ios/Frameworks/TelematicsSDK.xcframework`) and
 > `com.telematicssdk:tracking` **4.2.0** on Android (`android/maven`, see
 > [Getting started > Android](#android), step 2). See
 > [CHANGELOG](CHANGELOG.md) for the API changes.
@@ -21,7 +21,7 @@ A React Native wrapper for tracking the person's driving behavior such as speedi
 | iOS deployment target | 15.1 |
 | Android | Android Gradle Plugin 9 (9.2.1 with React Native 0.88), Gradle 9.4.1, `compileSdk 37`, `minSdk 24` |
 
-- iOS native SDK: `7.3.0-rc10` (vendored xcframework)
+- iOS native SDK: `7.3.0-rc13` (vendored xcframework)
 - Android native SDK: `com.telematicssdk:tracking:4.2.0` (local Maven
   repository in the package)
 
@@ -47,13 +47,13 @@ The Expo config plugin stops `expo prebuild` with an explanatory error on Expo
 SDK older than 58 or on a project that is not scene-based, and the iOS pod
 checks the React Native version.
 
-**Verified for 3.2.0** with Xcode 27.2 (iOS 27.2 simulator) and an Android API
-34 emulator:
+**Verified for 3.2.0** (TelematicsSDK 7.3.0-rc13, tracking 4.2.0 build 10)
+with Xcode 27.2 (iOS 27.2 simulator) and an Android API 34 emulator:
 
 | Project | iOS | Android |
 | --- | --- | --- |
-| Example app, bare React Native 0.88.1 (Metro, new architecture) | runs; SDK config fetched from the server | debug and release run; new APIs exercised |
-| Blank Expo SDK 58 app (React Native 0.88.1), package installed from the packed tarball | Release builds and launches | release with R8 (the template default) builds and runs; SDK config fetched |
+| Example app, bare React Native 0.88.1 (Metro, new architecture) | runs; SDK config fetched from the server, including the live tracking and live accident data channels | debug runs; SDK config fetched; the SDK service restarts after the process is killed without crashing |
+| Blank Expo SDK 58 app (React Native 0.88.1), package installed from the packed tarball | Release builds and runs; SDK config fetched | release with R8 (the template default) builds and runs; SDK config fetched |
 
 The Android permission-wizard activity is supplied by the plugin manifest and is
 merged automatically by React Native autolinking. Do not declare it in the host
@@ -658,7 +658,7 @@ pod install
 #### iOS dependency manager notes (CocoaPods + Swift Package Manager)
 
 > **3.2.0 pre-release: skip the manual SPM step below.** TelematicsSDK
-> 7.3.0-rc10 ships inside this package as a vendored xcframework, and CocoaPods
+> 7.3.0-rc13 ships inside this package as a vendored xcframework, and CocoaPods
 > embeds it into the app on `pod install`. Keep `use_frameworks! :linkage =>
 > :dynamic`, but do **not** add the `telematicsSDK-iOS-new-SPM` package to your
 > app target: that would add a second, older copy of TelematicsSDK. If an
@@ -1241,9 +1241,19 @@ await TelematicsSdk.setAccidentDetectionSensitivity(
 ### SDK configuration
 
 The Damoov backend assigns each device a configuration that drives accident
-detection, heartbeats, live tracking and sensor sampling rates. Real-time data, which replaces the
-removed `isRTLDEnabled()`, is `liveTracking.enabled`. Requires TelematicsSDK
-7.3.0+ on iOS and `tracking` 4.2.0+ on Android.
+detection, heartbeats, live tracking, live accident data and sensor sampling
+rates. Real-time data, which replaces the removed `isRTLDEnabled()`, is
+`liveTracking.enabled`. Requires TelematicsSDK 7.3.0+ on iOS and `tracking`
+4.2.0+ on Android.
+
+Real time channels (`liveTracking.channel`,
+`accidents.liveAccidentsDataChannel`) are `SdkRealTimeChannel` objects
+(`endpoint`, `port`, `imei`, `frqSec`, `topic`, `type`) or `null` until the
+server sends a complete one. After a detected accident the SDK streams live
+data through `accidents.liveAccidentsDataChannel` for
+`accidents.liveAccidentsDataLimitSecs` seconds (240 by default) when
+`accidents.liveAccidentsDataEnabled` is `true`; the app does not need to do
+anything for it.
 
 ```js
 import { SdkUserStatus } from 'react-native-telematics';
@@ -1251,6 +1261,10 @@ import { SdkUserStatus } from 'react-native-telematics';
 const configs = await TelematicsSdk.getSdkConfigs();
 if (configs.user.status === SdkUserStatus.Active && configs.accidents.enabled) {
   // accident detection is on for this device
+}
+
+if (configs.liveTracking.enabled && configs.liveTracking.channel) {
+  const { endpoint, port } = configs.liveTracking.channel;
 }
 
 // Ask the SDK to refetch it; read it again later with getSdkConfigs().

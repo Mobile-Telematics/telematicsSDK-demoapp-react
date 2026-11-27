@@ -55,6 +55,25 @@ export enum SdkHeartbeatsMode {
 }
 
 /**
+ * Connection parameters of a real time channel (live tracking or live
+ * accident data). The SDK keeps them all or nothing, so the object is either
+ * complete or `null`.
+ */
+export type SdkRealTimeChannel = {
+  /** Host of the channel. */
+  endpoint: string;
+  /** How often, in seconds, data is sent into the channel. */
+  frqSec: number;
+  /** Device identifier the channel is addressed by. */
+  imei: string;
+  port: number;
+  /** Topic the data is published into, or `null` when the protocol does not use one. */
+  topic: string | null;
+  /** Protocol of the channel in the server's own numbering. */
+  type: number;
+};
+
+/**
  * SDK configuration snapshot returned by {@link TelematicsSdk.getSdkConfigs}.
  * The values come from the Damoov backend; the app cannot change them.
  */
@@ -70,6 +89,20 @@ export type SdkConfigs = {
     enabled: boolean;
     bufferRawSamplesEnabled: boolean;
     bufferRawSamplesMode: AccidentRawBufferMode;
+    /**
+     * Whether real time data is streamed through `liveAccidentsDataChannel`
+     * after an accident. The stream starts once an accident is detected in
+     * the current trip and lasts `liveAccidentsDataLimitSecs` or until
+     * tracking stops. Needs accident detection and an active user.
+     */
+    liveAccidentsDataEnabled: boolean;
+    /**
+     * How long the live accident data stream lasts, in seconds, counted from
+     * the last accident. 240 when the server does not send a value.
+     */
+    liveAccidentsDataLimitSecs: number;
+    /** Channel for live accident data, or `null` until the server sends a usable one. */
+    liveAccidentsDataChannel: SdkRealTimeChannel | null;
   };
   heartbeats: { mode: SdkHeartbeatsMode };
   tripsTracking: { enabled: boolean; pointQuantilesEnabled: boolean };
@@ -80,15 +113,10 @@ export type SdkConfigs = {
     gyroscope: { rateHz: number };
   };
   debug: { logsEnabled: boolean };
-  /** On Android unset values come back as empty strings / 0 rather than `null`. */
   liveTracking: {
     enabled: boolean;
-    endpoint: string | null;
-    frqSec: number | null;
-    imei: string | null;
-    port: number | null;
-    topic: string | null;
-    type: number | null;
+    /** Channel for live tracking points, or `null` until the server sends a usable one. */
+    channel: SdkRealTimeChannel | null;
   };
 };
 

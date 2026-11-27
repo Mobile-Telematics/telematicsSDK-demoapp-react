@@ -2408,10 +2408,12 @@ SWIFT_CLASS("_TtC13TelematicsSDK15RPRawTrackPoint")
 @property (nonatomic) double speedAccuracy;
 @property (nonatomic) double courseAccuracy;
 @property (nonatomic) BOOL screenenabled;
+@property (nonatomic) BOOL deviceBlocked;
 @property (nonatomic, strong) RPQuantile * _Nullable quantile;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
+@class RPSdkRealTimeChannelConfig;
 /// Accident detection settings of the current SDK configuration.
 /// seealso:
 /// <code>RPSdkConfigs</code>
@@ -2427,6 +2429,18 @@ SWIFT_CLASS("_TtC13TelematicsSDK20RPSdkAccidentsConfig")
 /// Only matters while <code>enableBufferRawSamples</code> is <code>true</code>. <code>RPAccidentRawBufferMode.confirmedOnly</code>
 /// when the server does not send the value or sends one this SDK version does not know.
 @property (nonatomic, readonly) enum RPAccidentRawBufferMode bufferRawSamplesMode;
+/// Real time channel for accident data, or <code>nil</code> when the server has not sent a usable one.
+@property (nonatomic, readonly, strong) RPSdkRealTimeChannelConfig * _Nullable liveAccidentsDataChannel;
+/// Whether real time data is streamed through <code>liveAccidentsDataChannel</code> after an accident.
+/// The stream starts once an accident is detected in the current trip and lasts
+/// <code>liveAccidentsDataLimitSecs</code> or until tracking stops, whichever comes first. It needs
+/// accident detection, so nothing is streamed while <code>enabled</code> is <code>false</code>, and the user has to
+/// be active (<code>RPSdkConfigs.user.status</code>).
+@property (nonatomic, readonly) BOOL isLiveAccidentsDataEnabled;
+/// How long the live accident data stream lasts after an accident, in seconds.
+/// Counted from the last accident: another accident during the stream restarts the count.
+/// 240 when the server does not send the value or sends 0.
+@property (nonatomic, readonly) NSInteger liveAccidentsDataLimitSecs;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
@@ -2548,35 +2562,18 @@ typedef SWIFT_ENUM(NSInteger, RPSdkHeartbeatsMode, open) {
   RPSdkHeartbeatsModeExtended = 2,
 };
 
-@class NSNumber;
 /// Live tracking settings of the current SDK configuration.
 /// Besides the switch itself, this section carries the parameters of the real time channel the SDK
 /// streams points into.
-/// note:
-/// The connection parameters are all or nothing: unless the server sends the protocol
-/// type, IMEI, endpoint, port and frequency together, none of them is kept and all of them read
-/// as <code>nil</code> while the SDK requests a complete configuration.
 /// seealso:
-/// <code>RPSdkConfigs</code>
+/// <code>RPSdkConfigs</code>, <code>RPSdkRealTimeChannelConfig</code>
 SWIFT_CLASS("_TtC13TelematicsSDK23RPSdkLiveTrackingConfig")
 @interface RPSdkLiveTrackingConfig : NSObject
 /// Whether the server allows streaming real time data for this device id.
 @property (nonatomic, readonly) BOOL isEnabled;
-/// Host of the real time channel, or <code>nil</code> when the connection parameters have not been received.
-@property (nonatomic, readonly, copy) NSString * _Nullable endpoint;
-/// How often, in seconds, a point is sent into the real time channel,
-/// or <code>nil</code> when the connection parameters have not been received.
-@property (nonatomic, readonly, strong) NSNumber * _Nullable frqSec;
-/// Device identifier the real time channel is addressed by,
-/// or <code>nil</code> when the connection parameters have not been received.
-@property (nonatomic, readonly, copy) NSString * _Nullable imei;
-/// Port of the real time channel, or <code>nil</code> when the connection parameters have not been received.
-@property (nonatomic, readonly, strong) NSNumber * _Nullable port;
-/// Topic the points are published into, or <code>nil</code> when the protocol does not use one.
-@property (nonatomic, readonly, copy) NSString * _Nullable topic;
-/// Protocol of the real time channel in the server’s own numbering.
-/// <code>nil</code> when the connection parameters have not been received.
-@property (nonatomic, readonly, strong) NSNumber * _Nullable type;
+/// Real time channel the points are streamed into, or <code>nil</code> when the server has not sent a
+/// usable one. While it is <code>nil</code> the SDK requests a complete configuration.
+@property (nonatomic, readonly, strong) RPSdkRealTimeChannelConfig * _Nullable channel;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
@@ -2589,6 +2586,29 @@ SWIFT_CLASS("_TtC13TelematicsSDK15RPSdkLogsConfig")
 /// Whether the SDK collects and uploads its own logs.
 /// The SDK applies this flag itself as soon as a new configuration arrives.
 @property (nonatomic, readonly) BOOL isEnabled;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+/// Connection parameters of a real time channel.
+/// Received all or nothing: the object exists only when the server sent the protocol type, IMEI,
+/// endpoint, port and frequency together.
+/// seealso:
+/// <code>RPSdkLiveTrackingConfig.channel</code>, <code>RPSdkAccidentsConfig.liveAccidentsDataChannel</code>
+SWIFT_CLASS("_TtC13TelematicsSDK26RPSdkRealTimeChannelConfig")
+@interface RPSdkRealTimeChannelConfig : NSObject
+/// Host of the real time channel.
+@property (nonatomic, readonly, copy) NSString * _Nonnull endpoint;
+/// How often, in seconds, data (live tracking points, accident data) is sent into the real time channel.
+@property (nonatomic, readonly) NSInteger frqSec;
+/// Device identifier the real time channel is addressed by.
+@property (nonatomic, readonly, copy) NSString * _Nonnull imei;
+/// Port of the real time channel.
+@property (nonatomic, readonly) NSInteger port;
+/// Topic the data is published into, or <code>nil</code> when the protocol does not use one.
+@property (nonatomic, readonly, copy) NSString * _Nullable topic;
+/// Protocol of the real time channel in the server’s own numbering.
+@property (nonatomic, readonly) NSInteger type;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
@@ -5374,10 +5394,12 @@ SWIFT_CLASS("_TtC13TelematicsSDK15RPRawTrackPoint")
 @property (nonatomic) double speedAccuracy;
 @property (nonatomic) double courseAccuracy;
 @property (nonatomic) BOOL screenenabled;
+@property (nonatomic) BOOL deviceBlocked;
 @property (nonatomic, strong) RPQuantile * _Nullable quantile;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
+@class RPSdkRealTimeChannelConfig;
 /// Accident detection settings of the current SDK configuration.
 /// seealso:
 /// <code>RPSdkConfigs</code>
@@ -5393,6 +5415,18 @@ SWIFT_CLASS("_TtC13TelematicsSDK20RPSdkAccidentsConfig")
 /// Only matters while <code>enableBufferRawSamples</code> is <code>true</code>. <code>RPAccidentRawBufferMode.confirmedOnly</code>
 /// when the server does not send the value or sends one this SDK version does not know.
 @property (nonatomic, readonly) enum RPAccidentRawBufferMode bufferRawSamplesMode;
+/// Real time channel for accident data, or <code>nil</code> when the server has not sent a usable one.
+@property (nonatomic, readonly, strong) RPSdkRealTimeChannelConfig * _Nullable liveAccidentsDataChannel;
+/// Whether real time data is streamed through <code>liveAccidentsDataChannel</code> after an accident.
+/// The stream starts once an accident is detected in the current trip and lasts
+/// <code>liveAccidentsDataLimitSecs</code> or until tracking stops, whichever comes first. It needs
+/// accident detection, so nothing is streamed while <code>enabled</code> is <code>false</code>, and the user has to
+/// be active (<code>RPSdkConfigs.user.status</code>).
+@property (nonatomic, readonly) BOOL isLiveAccidentsDataEnabled;
+/// How long the live accident data stream lasts after an accident, in seconds.
+/// Counted from the last accident: another accident during the stream restarts the count.
+/// 240 when the server does not send the value or sends 0.
+@property (nonatomic, readonly) NSInteger liveAccidentsDataLimitSecs;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
@@ -5514,35 +5548,18 @@ typedef SWIFT_ENUM(NSInteger, RPSdkHeartbeatsMode, open) {
   RPSdkHeartbeatsModeExtended = 2,
 };
 
-@class NSNumber;
 /// Live tracking settings of the current SDK configuration.
 /// Besides the switch itself, this section carries the parameters of the real time channel the SDK
 /// streams points into.
-/// note:
-/// The connection parameters are all or nothing: unless the server sends the protocol
-/// type, IMEI, endpoint, port and frequency together, none of them is kept and all of them read
-/// as <code>nil</code> while the SDK requests a complete configuration.
 /// seealso:
-/// <code>RPSdkConfigs</code>
+/// <code>RPSdkConfigs</code>, <code>RPSdkRealTimeChannelConfig</code>
 SWIFT_CLASS("_TtC13TelematicsSDK23RPSdkLiveTrackingConfig")
 @interface RPSdkLiveTrackingConfig : NSObject
 /// Whether the server allows streaming real time data for this device id.
 @property (nonatomic, readonly) BOOL isEnabled;
-/// Host of the real time channel, or <code>nil</code> when the connection parameters have not been received.
-@property (nonatomic, readonly, copy) NSString * _Nullable endpoint;
-/// How often, in seconds, a point is sent into the real time channel,
-/// or <code>nil</code> when the connection parameters have not been received.
-@property (nonatomic, readonly, strong) NSNumber * _Nullable frqSec;
-/// Device identifier the real time channel is addressed by,
-/// or <code>nil</code> when the connection parameters have not been received.
-@property (nonatomic, readonly, copy) NSString * _Nullable imei;
-/// Port of the real time channel, or <code>nil</code> when the connection parameters have not been received.
-@property (nonatomic, readonly, strong) NSNumber * _Nullable port;
-/// Topic the points are published into, or <code>nil</code> when the protocol does not use one.
-@property (nonatomic, readonly, copy) NSString * _Nullable topic;
-/// Protocol of the real time channel in the server’s own numbering.
-/// <code>nil</code> when the connection parameters have not been received.
-@property (nonatomic, readonly, strong) NSNumber * _Nullable type;
+/// Real time channel the points are streamed into, or <code>nil</code> when the server has not sent a
+/// usable one. While it is <code>nil</code> the SDK requests a complete configuration.
+@property (nonatomic, readonly, strong) RPSdkRealTimeChannelConfig * _Nullable channel;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
@@ -5555,6 +5572,29 @@ SWIFT_CLASS("_TtC13TelematicsSDK15RPSdkLogsConfig")
 /// Whether the SDK collects and uploads its own logs.
 /// The SDK applies this flag itself as soon as a new configuration arrives.
 @property (nonatomic, readonly) BOOL isEnabled;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+/// Connection parameters of a real time channel.
+/// Received all or nothing: the object exists only when the server sent the protocol type, IMEI,
+/// endpoint, port and frequency together.
+/// seealso:
+/// <code>RPSdkLiveTrackingConfig.channel</code>, <code>RPSdkAccidentsConfig.liveAccidentsDataChannel</code>
+SWIFT_CLASS("_TtC13TelematicsSDK26RPSdkRealTimeChannelConfig")
+@interface RPSdkRealTimeChannelConfig : NSObject
+/// Host of the real time channel.
+@property (nonatomic, readonly, copy) NSString * _Nonnull endpoint;
+/// How often, in seconds, data (live tracking points, accident data) is sent into the real time channel.
+@property (nonatomic, readonly) NSInteger frqSec;
+/// Device identifier the real time channel is addressed by.
+@property (nonatomic, readonly, copy) NSString * _Nonnull imei;
+/// Port of the real time channel.
+@property (nonatomic, readonly) NSInteger port;
+/// Topic the data is published into, or <code>nil</code> when the protocol does not use one.
+@property (nonatomic, readonly, copy) NSString * _Nullable topic;
+/// Protocol of the real time channel in the server’s own numbering.
+@property (nonatomic, readonly) NSInteger type;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end

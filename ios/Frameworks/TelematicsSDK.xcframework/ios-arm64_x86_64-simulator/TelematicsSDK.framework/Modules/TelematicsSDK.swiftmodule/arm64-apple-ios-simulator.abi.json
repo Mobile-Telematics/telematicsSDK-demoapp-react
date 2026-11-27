@@ -3596,6 +3596,104 @@
           },
           {
             "kind": "Var",
+            "name": "deviceBlocked",
+            "printedName": "deviceBlocked",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPRawTrackPoint(py)deviceBlocked",
+            "mangledName": "$s13TelematicsSDK15RPRawTrackPointC13deviceBlockedSbvp",
+            "moduleName": "TelematicsSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPRawTrackPoint(im)deviceBlocked",
+                "mangledName": "$s13TelematicsSDK15RPRawTrackPointC13deviceBlockedSbvg",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPRawTrackPoint(im)setDeviceBlocked:",
+                "mangledName": "$s13TelematicsSDK15RPRawTrackPointC13deviceBlockedSbvs",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:13TelematicsSDK15RPRawTrackPointC13deviceBlockedSbvM",
+                "mangledName": "$s13TelematicsSDK15RPRawTrackPointC13deviceBlockedSbvM",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "quantile",
             "printedName": "quantile",
             "children": [
@@ -3823,6 +3921,23 @@
             "mangledName": "$sSH"
           }
         ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TelematicsSDK",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "CoreData",
+        "printedName": "CoreData",
+        "declKind": "Import",
+        "moduleName": "TelematicsSDK"
       },
       {
         "kind": "Import",
@@ -4396,16 +4511,6 @@
         "printedName": "Foundation",
         "declKind": "Import",
         "moduleName": "TelematicsSDK"
-      },
-      {
-        "kind": "Import",
-        "name": "Foundation",
-        "printedName": "Foundation",
-        "declKind": "Import",
-        "moduleName": "TelematicsSDK",
-        "declAttributes": [
-          "RawDocComment"
-        ]
       },
       {
         "kind": "Import",
@@ -8751,16 +8856,6 @@
       },
       {
         "kind": "Import",
-        "name": "Foundation",
-        "printedName": "Foundation",
-        "declKind": "Import",
-        "moduleName": "TelematicsSDK",
-        "declAttributes": [
-          "RawDocComment"
-        ]
-      },
-      {
-        "kind": "Import",
         "name": "CoreData",
         "printedName": "CoreData",
         "declKind": "Import",
@@ -11644,16 +11739,6 @@
         ]
       },
       {
-        "kind": "Import",
-        "name": "Foundation",
-        "printedName": "Foundation",
-        "declKind": "Import",
-        "moduleName": "TelematicsSDK",
-        "declAttributes": [
-          "RawDocComment"
-        ]
-      },
-      {
         "kind": "TypeDecl",
         "name": "RPAccidentDetectionSensitivity",
         "printedName": "RPAccidentDetectionSensitivity",
@@ -14031,6 +14116,16 @@
             "usr": "s:SE",
             "mangledName": "$sSE"
           }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TelematicsSDK",
+        "declAttributes": [
+          "RawDocComment"
         ]
       },
       {
@@ -20477,6 +20572,171 @@
             ]
           },
           {
+            "kind": "Var",
+            "name": "liveAccidentsDataChannel",
+            "printedName": "liveAccidentsDataChannel",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "TelematicsSDK.RPSdkRealTimeChannelConfig?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RPSdkRealTimeChannelConfig",
+                    "printedName": "TelematicsSDK.RPSdkRealTimeChannelConfig",
+                    "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkAccidentsConfig(py)liveAccidentsDataChannel",
+            "mangledName": "$s13TelematicsSDK20RPSdkAccidentsConfigC04liveD11DataChannelAA0c8RealTimehE0CSgvp",
+            "moduleName": "TelematicsSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "TelematicsSDK.RPSdkRealTimeChannelConfig?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "RPSdkRealTimeChannelConfig",
+                        "printedName": "TelematicsSDK.RPSdkRealTimeChannelConfig",
+                        "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkAccidentsConfig(im)liveAccidentsDataChannel",
+                "mangledName": "$s13TelematicsSDK20RPSdkAccidentsConfigC04liveD11DataChannelAA0c8RealTimehE0CSgvg",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "liveAccidentsDataEnabled",
+            "printedName": "liveAccidentsDataEnabled",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkAccidentsConfig(py)isLiveAccidentsDataEnabled",
+            "mangledName": "$s13TelematicsSDK20RPSdkAccidentsConfigC04liveD11DataEnabledSbvp",
+            "moduleName": "TelematicsSDK",
+            "objc_name": "isLiveAccidentsDataEnabled",
+            "declAttributes": [
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkAccidentsConfig(im)isLiveAccidentsDataEnabled",
+                "mangledName": "$s13TelematicsSDK20RPSdkAccidentsConfigC04liveD11DataEnabledSbvg",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "liveAccidentsDataLimitSecs",
+            "printedName": "liveAccidentsDataLimitSecs",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkAccidentsConfig(py)liveAccidentsDataLimitSecs",
+            "mangledName": "$s13TelematicsSDK20RPSdkAccidentsConfigC04liveD13DataLimitSecsSivp",
+            "moduleName": "TelematicsSDK",
+            "declAttributes": [
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkAccidentsConfig(im)liveAccidentsDataLimitSecs",
+                "mangledName": "$s13TelematicsSDK20RPSdkAccidentsConfigC04liveD13DataLimitSecsSivg",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
             "kind": "Constructor",
             "name": "init",
             "printedName": "init()",
@@ -20506,6 +20766,429 @@
         "declKind": "Class",
         "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkAccidentsConfig",
         "mangledName": "$s13TelematicsSDK20RPSdkAccidentsConfigC",
+        "moduleName": "TelematicsSDK",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "hasMissingDesignatedInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "RPSdkRealTimeChannelConfig",
+        "printedName": "RPSdkRealTimeChannelConfig",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "endpoint",
+            "printedName": "endpoint",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(py)endpoint",
+            "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC8endpointSSvp",
+            "moduleName": "TelematicsSDK",
+            "declAttributes": [
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(im)endpoint",
+                "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC8endpointSSvg",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "frqSec",
+            "printedName": "frqSec",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(py)frqSec",
+            "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC6frqSecSivp",
+            "moduleName": "TelematicsSDK",
+            "declAttributes": [
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(im)frqSec",
+                "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC6frqSecSivg",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "imei",
+            "printedName": "imei",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(py)imei",
+            "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC4imeiSSvp",
+            "moduleName": "TelematicsSDK",
+            "declAttributes": [
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(im)imei",
+                "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC4imeiSSvg",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "port",
+            "printedName": "port",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(py)port",
+            "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC4portSivp",
+            "moduleName": "TelematicsSDK",
+            "declAttributes": [
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(im)port",
+                "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC4portSivg",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "topic",
+            "printedName": "topic",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(py)topic",
+            "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC5topicSSSgvp",
+            "moduleName": "TelematicsSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(im)topic",
+                "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC5topicSSSgvg",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "type",
+            "printedName": "type",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(py)type",
+            "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC4typeSivp",
+            "moduleName": "TelematicsSDK",
+            "declAttributes": [
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(im)type",
+                "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC4typeSivg",
+                "moduleName": "TelematicsSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "RPSdkRealTimeChannelConfig",
+                "printedName": "TelematicsSDK.RPSdkRealTimeChannelConfig",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig(im)init",
+            "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigCACycfc",
+            "moduleName": "TelematicsSDK",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig",
+        "mangledName": "$s13TelematicsSDK26RPSdkRealTimeChannelConfigC",
         "moduleName": "TelematicsSDK",
         "declAttributes": [
           "AccessControl",
@@ -22030,27 +22713,27 @@
           },
           {
             "kind": "Var",
-            "name": "endpoint",
-            "printedName": "endpoint",
+            "name": "channel",
+            "printedName": "channel",
             "children": [
               {
                 "kind": "TypeNominal",
                 "name": "Optional",
-                "printedName": "Swift.String?",
+                "printedName": "TelematicsSDK.RPSdkRealTimeChannelConfig?",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
+                    "name": "RPSdkRealTimeChannelConfig",
+                    "printedName": "TelematicsSDK.RPSdkRealTimeChannelConfig",
+                    "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig"
                   }
                 ],
                 "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(py)endpoint",
-            "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC8endpointSSSgvp",
+            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(py)channel",
+            "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC7channelAA0c15RealTimeChannelF0CSgvp",
             "moduleName": "TelematicsSDK",
             "declAttributes": [
               "HasInitialValue",
@@ -22070,351 +22753,21 @@
                   {
                     "kind": "TypeNominal",
                     "name": "Optional",
-                    "printedName": "Swift.String?",
+                    "printedName": "TelematicsSDK.RPSdkRealTimeChannelConfig?",
                     "children": [
                       {
                         "kind": "TypeNominal",
-                        "name": "String",
-                        "printedName": "Swift.String",
-                        "usr": "s:SS"
+                        "name": "RPSdkRealTimeChannelConfig",
+                        "printedName": "TelematicsSDK.RPSdkRealTimeChannelConfig",
+                        "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkRealTimeChannelConfig"
                       }
                     ],
                     "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(im)endpoint",
-                "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC8endpointSSSgvg",
-                "moduleName": "TelematicsSDK",
-                "implicit": true,
-                "declAttributes": [
-                  "ObjC"
-                ],
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "frqSec",
-            "printedName": "frqSec",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Foundation.NSNumber?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "NSNumber",
-                    "printedName": "Foundation.NSNumber",
-                    "usr": "c:objc(cs)NSNumber"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(py)frqSec",
-            "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC6frqSecSo8NSNumberCSgvp",
-            "moduleName": "TelematicsSDK",
-            "declAttributes": [
-              "HasInitialValue",
-              "HasStorage",
-              "SetterAccess",
-              "AccessControl",
-              "ObjC",
-              "RawDocComment"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Foundation.NSNumber?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "NSNumber",
-                        "printedName": "Foundation.NSNumber",
-                        "usr": "c:objc(cs)NSNumber"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(im)frqSec",
-                "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC6frqSecSo8NSNumberCSgvg",
-                "moduleName": "TelematicsSDK",
-                "implicit": true,
-                "declAttributes": [
-                  "ObjC"
-                ],
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "imei",
-            "printedName": "imei",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Swift.String?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(py)imei",
-            "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC4imeiSSSgvp",
-            "moduleName": "TelematicsSDK",
-            "declAttributes": [
-              "HasInitialValue",
-              "HasStorage",
-              "SetterAccess",
-              "AccessControl",
-              "ObjC",
-              "RawDocComment"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Swift.String?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "String",
-                        "printedName": "Swift.String",
-                        "usr": "s:SS"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(im)imei",
-                "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC4imeiSSSgvg",
-                "moduleName": "TelematicsSDK",
-                "implicit": true,
-                "declAttributes": [
-                  "ObjC"
-                ],
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "port",
-            "printedName": "port",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Foundation.NSNumber?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "NSNumber",
-                    "printedName": "Foundation.NSNumber",
-                    "usr": "c:objc(cs)NSNumber"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(py)port",
-            "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC4portSo8NSNumberCSgvp",
-            "moduleName": "TelematicsSDK",
-            "declAttributes": [
-              "HasInitialValue",
-              "HasStorage",
-              "SetterAccess",
-              "AccessControl",
-              "ObjC",
-              "RawDocComment"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Foundation.NSNumber?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "NSNumber",
-                        "printedName": "Foundation.NSNumber",
-                        "usr": "c:objc(cs)NSNumber"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(im)port",
-                "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC4portSo8NSNumberCSgvg",
-                "moduleName": "TelematicsSDK",
-                "implicit": true,
-                "declAttributes": [
-                  "ObjC"
-                ],
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "topic",
-            "printedName": "topic",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Swift.String?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(py)topic",
-            "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC5topicSSSgvp",
-            "moduleName": "TelematicsSDK",
-            "declAttributes": [
-              "HasInitialValue",
-              "HasStorage",
-              "SetterAccess",
-              "AccessControl",
-              "ObjC",
-              "RawDocComment"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Swift.String?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "String",
-                        "printedName": "Swift.String",
-                        "usr": "s:SS"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(im)topic",
-                "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC5topicSSSgvg",
-                "moduleName": "TelematicsSDK",
-                "implicit": true,
-                "declAttributes": [
-                  "ObjC"
-                ],
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "type",
-            "printedName": "type",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Foundation.NSNumber?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "NSNumber",
-                    "printedName": "Foundation.NSNumber",
-                    "usr": "c:objc(cs)NSNumber"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(py)type",
-            "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC4typeSo8NSNumberCSgvp",
-            "moduleName": "TelematicsSDK",
-            "declAttributes": [
-              "HasInitialValue",
-              "HasStorage",
-              "SetterAccess",
-              "AccessControl",
-              "ObjC",
-              "RawDocComment"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Foundation.NSNumber?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "NSNumber",
-                        "printedName": "Foundation.NSNumber",
-                        "usr": "c:objc(cs)NSNumber"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(im)type",
-                "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC4typeSo8NSNumberCSgvg",
+                "usr": "c:@M@TelematicsSDK@objc(cs)RPSdkLiveTrackingConfig(im)channel",
+                "mangledName": "$s13TelematicsSDK23RPSdkLiveTrackingConfigC7channelAA0c15RealTimeChannelF0CSgvg",
                 "moduleName": "TelematicsSDK",
                 "implicit": true,
                 "declAttributes": [
@@ -24196,6 +24549,23 @@
       },
       {
         "kind": "Import",
+        "name": "CoreData",
+        "printedName": "CoreData",
+        "declKind": "Import",
+        "moduleName": "TelematicsSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TelematicsSDK",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "CoreMotion",
         "printedName": "CoreMotion",
         "declKind": "Import",
@@ -24683,6 +25053,16 @@
         "printedName": "CoreData",
         "declKind": "Import",
         "moduleName": "TelematicsSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TelematicsSDK",
+        "declAttributes": [
+          "RawDocComment"
+        ]
       },
       {
         "kind": "Import",
@@ -32651,6 +33031,16 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TelematicsSDK",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "CoreMotion",
         "printedName": "CoreMotion",
         "declKind": "Import",
@@ -32712,6 +33102,16 @@
         "printedName": "CoreLocation",
         "declKind": "Import",
         "moduleName": "TelematicsSDK"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "TelematicsSDK",
+        "declAttributes": [
+          "RawDocComment"
+        ]
       },
       {
         "kind": "Import",
@@ -37075,7 +37475,7 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/PublicAPI\/RPEntry.swift",
       "kind": "BooleanLiteral",
-      "offset": 14938,
+      "offset": 15154,
       "length": 5,
       "value": "false"
     },
@@ -37187,658 +37587,658 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 1158,
+      "offset": 984,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 1332,
+      "offset": 1158,
       "length": 3,
       "value": "300"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 1452,
+      "offset": 1278,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 1557,
+      "offset": 1383,
       "length": 3,
       "value": "100"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 1636,
+      "offset": 1462,
       "length": 3,
       "value": "100"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 1740,
+      "offset": 1566,
       "length": 3,
       "value": "250"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 1851,
+      "offset": 1677,
       "length": 3,
       "value": "250"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 1942,
+      "offset": 1768,
       "length": 1,
       "value": "9"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 2032,
+      "offset": 1858,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 2134,
+      "offset": 1960,
       "length": 3,
       "value": "100"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "FloatLiteral",
-      "offset": 2234,
+      "offset": 2060,
       "length": 5,
       "value": "120.0"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 4092,
+      "offset": 3680,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 4803,
+      "offset": 4391,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 4946,
+      "offset": 4534,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 13258,
+      "offset": 11311,
       "length": 46,
       "value": "\"Nil location is defined to region monitoring\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 13444,
+      "offset": 11497,
       "length": 47,
       "value": "\"Zero location is defined to region monitoring\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 13556,
+      "offset": 11609,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 13586,
+      "offset": 11639,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 14282,
+      "offset": 12335,
       "length": 125,
       "value": "\"cleaned region at (\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 14335,
+      "offset": 12388,
       "length": 1,
       "value": "\", \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 14371,
+      "offset": 12424,
       "length": 1,
       "value": "\"), range = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 14406,
+      "offset": 12459,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 14574,
+      "offset": 12627,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 15143,
+      "offset": 13196,
       "length": 109,
       "value": "\"region \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 15179,
+      "offset": 13232,
       "length": 4,
       "value": "\" does not be clean due to small distance = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 15233,
+      "offset": 13286,
       "length": 1,
       "value": "\". Start = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 15251,
+      "offset": 13304,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 15322,
+      "offset": 13375,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 15878,
+      "offset": 13931,
       "length": 125,
       "value": "\"cleaned region at (\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 15931,
+      "offset": 13984,
       "length": 1,
       "value": "\", \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 15967,
+      "offset": 14020,
       "length": 1,
       "value": "\"), range = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 16002,
+      "offset": 14055,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 16170,
+      "offset": 14223,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 16739,
+      "offset": 14792,
       "length": 108,
       "value": "\"region \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 16775,
+      "offset": 14828,
       "length": 4,
       "value": "\" does not be clean due to huge distance = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 16828,
+      "offset": 14881,
       "length": 1,
       "value": "\". Start = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 16846,
+      "offset": 14899,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 16916,
+      "offset": 14969,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 17093,
+      "offset": 15146,
       "length": 24,
       "value": "\"Small region not found\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 17340,
+      "offset": 15393,
       "length": 23,
       "value": "\"Huge region not found\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "FloatLiteral",
-      "offset": 17574,
+      "offset": 15627,
       "length": 3,
       "value": "3.6"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 17665,
+      "offset": 15718,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 23147,
+      "offset": 21200,
       "length": 140,
       "value": "\"Calculated speed: \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 23231,
+      "offset": 21284,
       "length": 4,
       "value": "\" from source '\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 23285,
+      "offset": 21338,
       "length": 2,
       "value": "\"'\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 23483,
+      "offset": 21536,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 23682,
+      "offset": 21735,
       "length": 2,
       "value": "-1"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 23873,
+      "offset": 21926,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 24118,
+      "offset": 22202,
       "length": 165,
       "value": "\"received locations count = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 24164,
+      "offset": 22248,
       "length": 1,
       "value": "\", new location = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 24215,
+      "offset": 22299,
       "length": 1,
       "value": "\", defaults last location = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 24282,
+      "offset": 22366,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 24428,
+      "offset": 22512,
       "length": 158,
       "value": "\"detected first locator launch with no existing locations. Received the new location (\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 24548,
+      "offset": 22632,
       "length": 1,
       "value": "\", \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 24585,
+      "offset": 22669,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 25187,
+      "offset": 23271,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 25464,
+      "offset": 23548,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 25695,
+      "offset": 23779,
       "length": 38,
       "value": "\"the same location received, filtered\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 25883,
+      "offset": 23967,
       "length": 34,
       "value": "\"zero location received, filtered\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "FloatLiteral",
-      "offset": 26005,
+      "offset": 24089,
       "length": 3,
       "value": "3.6"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 26110,
+      "offset": 24194,
       "length": 138,
       "value": "\"New location with driving speed detected for inactive state. Speed = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 26200,
+      "offset": 24284,
       "length": 1,
       "value": "\". Location = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 26247,
+      "offset": 24331,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 26365,
+      "offset": 24449,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 26464,
+      "offset": 24548,
       "length": 62,
       "value": "\"Tracking starts due to driving speed: = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 26525,
+      "offset": 24609,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 27023,
+      "offset": 25107,
       "length": 97,
       "value": "\"street magic in action, new location = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 27077,
+      "offset": 25161,
       "length": 1,
       "value": "\", defaults last location = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 27119,
+      "offset": 25203,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 27300,
+      "offset": 25384,
       "length": 25,
       "value": "\"magic location accepted\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 27467,
+      "offset": 25551,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 27639,
+      "offset": 25723,
       "length": 84,
       "value": "\"Tracking starts due to distance \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 27683,
+      "offset": 25767,
       "length": 4,
       "value": "\" from \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 27703,
+      "offset": 25787,
       "length": 2,
       "value": "\" to \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 27722,
+      "offset": 25806,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 28146,
+      "offset": 26230,
       "length": 73,
       "value": "\"unable to accept magic location due to too small distance = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 28218,
+      "offset": 26302,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 28339,
+      "offset": 26423,
       "length": 43,
       "value": "\"no locations inside, can't start tracking\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 29410,
+      "offset": 27494,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 29722,
+      "offset": 27806,
       "length": 67,
       "value": "\"Stop tracking is not allowed due to persistent tracking is active\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30059,
+      "offset": 28143,
       "length": 48,
       "value": "\"distance is too small (\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30094,
+      "offset": 28178,
       "length": 1,
       "value": "\"m), filtered\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 30211,
+      "offset": 28295,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30345,
+      "offset": 28429,
       "length": 74,
       "value": "\"possible low GPS accuracy (\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30406,
+      "offset": 28490,
       "length": 1,
       "value": "\"m), filtered\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30627,
+      "offset": 28711,
       "length": 68,
       "value": "\"newLocation.horizontalAccuracy = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30694,
+      "offset": 28778,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30756,
+      "offset": 28840,
       "length": 55,
       "value": "\"lastSpeedFromGPSMps = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30806,
+      "offset": 28890,
       "length": 3,
       "value": "\" mps\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30888,
+      "offset": 28972,
       "length": 104,
       "value": "\"moved for \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30910,
+      "offset": 28994,
       "length": 1,
       "value": "\" m, speed = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30942,
+      "offset": 29026,
       "length": 3,
       "value": "\" mps, lastDrivingState = \""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 30991,
+      "offset": 29075,
       "length": 1,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/LocatorManager\/RPLocatorManager.swift",
       "kind": "StringLiteral",
-      "offset": 31053,
+      "offset": 29137,
       "length": 19,
       "value": "\"location accepted\""
     },
@@ -37929,49 +38329,49 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/MqttProtocol\/RPMqttSocket.swift",
       "kind": "IntegerLiteral",
-      "offset": 427,
+      "offset": 452,
       "length": 2,
       "value": "15"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/MqttProtocol\/RPMqttSocket.swift",
       "kind": "IntegerLiteral",
-      "offset": 485,
+      "offset": 510,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/MqttProtocol\/RPMqttSocket.swift",
       "kind": "IntegerLiteral",
-      "offset": 545,
+      "offset": 570,
       "length": 2,
       "value": "60"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/MqttProtocol\/RPMqttSocket.swift",
       "kind": "IntegerLiteral",
-      "offset": 592,
+      "offset": 617,
       "length": 2,
       "value": "50"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/MqttProtocol\/RPMqttSocket.swift",
       "kind": "StringLiteral",
-      "offset": 653,
+      "offset": 678,
       "length": 37,
       "value": "\"com.rptest.RPMqttSocket.streamQueue\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/MqttProtocol\/RPMqttSocket.swift",
       "kind": "StringLiteral",
-      "offset": 745,
+      "offset": 770,
       "length": 39,
       "value": "\"com.rptest.RPMqttSocket.delegateQueue\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/MqttProtocol\/RPMqttSocket.swift",
       "kind": "StringLiteral",
-      "offset": 1192,
+      "offset": 1260,
       "length": 6,
       "value": "\"JSON\""
     },
@@ -38354,72 +38754,9 @@
       "value": "4"
     },
     {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/APIClient\/Models\/RealTime\/RPRTLConfigResponse.swift",
-      "kind": "IntegerLiteral",
-      "offset": 305,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/APIClient\/Models\/RealTime\/RPRTLConfigResponse.swift",
-      "kind": "IntegerLiteral",
-      "offset": 328,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/APIClient\/Models\/RealTime\/RPRTLConfigResponse.swift",
-      "kind": "IntegerLiteral",
-      "offset": 346,
-      "length": 1,
-      "value": "3"
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/APIClient\/Models\/RealTime\/RPRTLConfigResponse.swift",
-      "kind": "StringLiteral",
-      "offset": 1568,
-      "length": 8,
-      "value": "\"Server\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/APIClient\/Models\/RealTime\/RPRTLConfigResponse.swift",
-      "kind": "StringLiteral",
-      "offset": 1597,
-      "length": 6,
-      "value": "\"Port\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/APIClient\/Models\/RealTime\/RPRTLConfigResponse.swift",
-      "kind": "StringLiteral",
-      "offset": 1636,
-      "length": 10,
-      "value": "\"Protocol\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/APIClient\/Models\/RealTime\/RPRTLConfigResponse.swift",
-      "kind": "StringLiteral",
-      "offset": 1667,
-      "length": 6,
-      "value": "\"IMEI\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/APIClient\/Models\/RealTime\/RPRTLConfigResponse.swift",
-      "kind": "StringLiteral",
-      "offset": 1700,
-      "length": 12,
-      "value": "\"TripConfig\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/APIClient\/Models\/RealTime\/RPRTLConfigResponse.swift",
-      "kind": "StringLiteral",
-      "offset": 2425,
-      "length": 8,
-      "value": "\"Period\""
-    },
-    {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Coordinator\/RPCoordinator.swift",
       "kind": "StringLiteral",
-      "offset": 9183,
+      "offset": 9734,
       "length": 52,
       "value": "\"com.telematicssdk.coordinator.tracking.transitions\""
     },
@@ -38720,7 +39057,7 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/RPRTLManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 877,
+      "offset": 1340,
       "length": 1,
       "value": "0"
     },
@@ -38734,51 +39071,30 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/ScopeManager\/RPScopeManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 2067,
+      "offset": 1980,
       "length": 4,
       "value": "3600"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/ScopeManager\/RPScopeManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 2157,
+      "offset": 2070,
       "length": 2,
       "value": "60"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/ScopeManager\/RPScopeManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 2272,
+      "offset": 2185,
       "length": 2,
       "value": "15"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/ScopeManager\/RPScopeManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 2389,
+      "offset": 2302,
       "length": 2,
       "value": "60"
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/ScopeManager\/RPScopeManager.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2486,
-      "length": 2,
-      "value": "60"
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/ScopeManager\/RPScopeManager.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2604,
-      "length": 4,
-      "value": "3600"
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/ScopeManager\/RPScopeManager.swift",
-      "kind": "IntegerLiteral",
-      "offset": 36139,
-      "length": 1,
-      "value": "0"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPKeyHashes.swift",
@@ -39959,63 +40275,63 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPSdkConfigs.swift",
       "kind": "IntegerLiteral",
-      "offset": 14080,
+      "offset": 15432,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPSdkConfigs.swift",
       "kind": "IntegerLiteral",
-      "offset": 14190,
+      "offset": 15542,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPSdkConfigs.swift",
       "kind": "IntegerLiteral",
-      "offset": 14279,
+      "offset": 15631,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPSdkConfigs.swift",
       "kind": "IntegerLiteral",
-      "offset": 14399,
+      "offset": 15751,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPSdkConfigs.swift",
       "kind": "IntegerLiteral",
-      "offset": 14484,
+      "offset": 15836,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPSdkConfigs.swift",
       "kind": "IntegerLiteral",
-      "offset": 14775,
+      "offset": 16127,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPSdkConfigs.swift",
       "kind": "IntegerLiteral",
-      "offset": 15612,
+      "offset": 16964,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPSdkConfigs.swift",
       "kind": "IntegerLiteral",
-      "offset": 15697,
+      "offset": 17049,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPSdkConfigs.swift",
       "kind": "IntegerLiteral",
-      "offset": 15781,
+      "offset": 17133,
       "length": 1,
       "value": "2"
     },
@@ -40351,259 +40667,266 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 5773,
+      "offset": 5915,
       "length": 8,
       "value": "\"Number\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 5807,
+      "offset": 5949,
       "length": 11,
       "value": "\"PointDate\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 5851,
+      "offset": 5993,
       "length": 18,
       "value": "\"PointTimestampMs\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 5891,
+      "offset": 6033,
       "length": 7,
       "value": "\"Speed\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 5924,
+      "offset": 6066,
       "length": 11,
       "value": "\"CalcSpeed\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 5960,
+      "offset": 6102,
       "length": 10,
       "value": "\"Latitude\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 5996,
+      "offset": 6138,
       "length": 11,
       "value": "\"Longitude\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6030,
+      "offset": 6172,
       "length": 8,
       "value": "\"Height\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6061,
+      "offset": 6203,
       "length": 8,
       "value": "\"Course\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6089,
+      "offset": 6231,
       "length": 5,
       "value": "\"Yaw\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6118,
+      "offset": 6260,
       "length": 9,
       "value": "\"Lateral\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6155,
+      "offset": 6297,
       "length": 13,
       "value": "\"TotalMeters\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6197,
+      "offset": 6339,
       "length": 14,
       "value": "\"Acceleration\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6240,
+      "offset": 6382,
       "length": 14,
       "value": "\"Deceleration\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6284,
+      "offset": 6426,
       "length": 15,
       "value": "\"TickTimestamp\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6331,
+      "offset": 6473,
       "length": 17,
       "value": "\"TickTimestampMs\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6378,
+      "offset": 6520,
       "length": 15,
       "value": "\"AccelerationX\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6423,
+      "offset": 6565,
       "length": 15,
       "value": "\"AccelerationY\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6468,
+      "offset": 6610,
       "length": 15,
       "value": "\"AccelerationZ\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6505,
+      "offset": 6647,
       "length": 12,
       "value": "\"GyroscopeX\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6539,
+      "offset": 6681,
       "length": 12,
       "value": "\"GyroscopeY\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6573,
+      "offset": 6715,
       "length": 12,
       "value": "\"GyroscopeZ\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6623,
+      "offset": 6765,
       "length": 23,
       "value": "\"AccelerationXOriginal\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6684,
+      "offset": 6826,
       "length": 23,
       "value": "\"AccelerationYOriginal\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6745,
+      "offset": 6887,
       "length": 23,
       "value": "\"AccelerationZOriginal\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6798,
+      "offset": 6940,
       "length": 20,
       "value": "\"GyroscopeXOriginal\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6848,
+      "offset": 6990,
       "length": 20,
       "value": "\"GyroscopeYOriginal\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6898,
+      "offset": 7040,
       "length": 20,
       "value": "\"GyroscopeZOriginal\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6953,
+      "offset": 7095,
       "length": 10,
       "value": "\"Accuracy\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 6996,
+      "offset": 7138,
       "length": 18,
       "value": "\"VerticalAccuracy\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 7044,
+      "offset": 7186,
       "length": 15,
       "value": "\"SpeedAccuracy\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 7090,
+      "offset": 7232,
       "length": 16,
       "value": "\"CourseAccuracy\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 7136,
+      "offset": 7278,
       "length": 15,
       "value": "\"ScreenEnabled\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 7176,
+      "offset": 7323,
+      "length": 15,
+      "value": "\"DeviceBlocked\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
+      "kind": "StringLiteral",
+      "offset": 7363,
       "length": 10,
       "value": "\"Pressure\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 7219,
+      "offset": 7406,
       "length": 16,
       "value": "\"LocationMocked\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 7261,
+      "offset": 7448,
       "length": 11,
       "value": "\"StepCount\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackPointForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 7297,
+      "offset": 7484,
       "length": 10,
       "value": "\"Quantile\""
     },
@@ -40855,21 +41178,21 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/TeltonikaProtocol\/RPTeltonikaSocket.swift",
       "kind": "IntegerLiteral",
-      "offset": 554,
+      "offset": 611,
       "length": 4,
       "value": "4096"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/TeltonikaProtocol\/RPTeltonikaSocket.swift",
       "kind": "BooleanLiteral",
-      "offset": 586,
+      "offset": 643,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/RealTimeManager\/TeltonikaProtocol\/RPTeltonikaSocket.swift",
       "kind": "IntegerLiteral",
-      "offset": 766,
+      "offset": 823,
       "length": 2,
       "value": "10"
     },
@@ -40897,212 +41220,219 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 2735,
+      "offset": 2743,
+      "length": 15,
+      "value": "\"SchemaVersion\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
+      "kind": "StringLiteral",
+      "offset": 2780,
       "length": 7,
       "value": "\"Track\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 2819,
+      "offset": 2868,
+      "length": 15,
+      "value": "\"SchemaVersion\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
+      "kind": "StringLiteral",
+      "offset": 2909,
       "length": 11,
       "value": "\"StartDate\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 2854,
+      "offset": 2944,
       "length": 9,
       "value": "\"EndDate\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 2886,
+      "offset": 2976,
       "length": 8,
       "value": "\"Points\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 2917,
+      "offset": 3007,
       "length": 8,
       "value": "\"Events\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 2951,
+      "offset": 3041,
       "length": 17,
       "value": "\"LastKnownPoints\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 2995,
+      "offset": 3085,
       "length": 12,
       "value": "\"StopReason\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3035,
+      "offset": 3125,
       "length": 13,
       "value": "\"StartReason\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3077,
+      "offset": 3167,
       "length": 14,
       "value": "\"TrackingMode\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3116,
+      "offset": 3206,
       "length": 10,
       "value": "\"FileName\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3151,
+      "offset": 3241,
       "length": 13,
       "value": "\"DeviceToken\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3191,
+      "offset": 3281,
       "length": 12,
       "value": "\"TrackToken\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3228,
+      "offset": 3318,
       "length": 10,
       "value": "\"SubUnits\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3265,
+      "offset": 3355,
       "length": 12,
       "value": "\"Properties\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3305,
+      "offset": 3395,
       "length": 13,
       "value": "\"ActivityLog\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3354,
+      "offset": 3444,
       "length": 21,
       "value": "\"ActivityTransitions\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3410,
+      "offset": 3500,
       "length": 20,
       "value": "\"SensorAvailability\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3454,
+      "offset": 3544,
       "length": 9,
       "value": "\"Battery\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3498,
+      "offset": 3588,
       "length": 20,
       "value": "\"NetworkTransitions\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3544,
+      "offset": 3634,
       "length": 11,
       "value": "\"StepCount\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3589,
+      "offset": 3679,
       "length": 10,
       "value": "\"DeviceOs\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3631,
+      "offset": 3721,
       "length": 17,
       "value": "\"DeviceOsVersion\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3672,
+      "offset": 3762,
       "length": 9,
       "value": "\"AppName\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3708,
+      "offset": 3798,
       "length": 12,
       "value": "\"AppVersion\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3747,
+      "offset": 3837,
       "length": 12,
       "value": "\"SdkVersion\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3784,
+      "offset": 3874,
       "length": 10,
       "value": "\"BundleId\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3825,
+      "offset": 3915,
       "length": 16,
       "value": "\"InstallationId\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3869,
+      "offset": 3959,
       "length": 13,
       "value": "\"DeviceModel\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
       "kind": "StringLiteral",
-      "offset": 3905,
+      "offset": 3995,
       "length": 8,
       "value": "\"Status\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Tracks\/RPTrackForUpload.swift",
-      "kind": "StringLiteral",
-      "offset": 3943,
-      "length": 15,
-      "value": "\"SchemaVersion\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/MotionActivityManager\/RPMotionActivityManager.swift",
@@ -41128,315 +41458,280 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 6328,
+      "offset": 4880,
       "length": 4,
       "value": "\"Id\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 6989,
+      "offset": 5541,
       "length": 15,
       "value": "\"TripsTracking\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 7033,
+      "offset": 5585,
       "length": 14,
       "value": "\"LiveTracking\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 7073,
+      "offset": 5625,
       "length": 11,
       "value": "\"Accidents\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 7111,
+      "offset": 5663,
       "length": 12,
       "value": "\"Heartbeats\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 7148,
+      "offset": 5700,
       "length": 10,
       "value": "\"Schedule\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 7183,
+      "offset": 5735,
       "length": 6,
       "value": "\"User\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 7211,
+      "offset": 5763,
       "length": 7,
       "value": "\"Debug\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 7242,
+      "offset": 5794,
       "length": 9,
       "value": "\"Sensors\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 9434,
+      "offset": 7986,
       "length": 16,
       "value": "\"TripsUploadUrl\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 9474,
+      "offset": 8026,
       "length": 9,
       "value": "\"Enabled\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 9520,
+      "offset": 8072,
       "length": 22,
       "value": "\"EnablePointQuantiles\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 10705,
+      "offset": 9229,
       "length": 9,
       "value": "\"Enabled\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 10735,
-      "length": 6,
-      "value": "\"Type\""
+      "offset": 11031,
+      "length": 25,
+      "value": "\"AccidentsBatchUploadUrl\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 10762,
-      "length": 6,
-      "value": "\"IMEI\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
-      "kind": "StringLiteral",
-      "offset": 10793,
-      "length": 10,
-      "value": "\"Endpoint\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
-      "kind": "StringLiteral",
-      "offset": 10824,
-      "length": 6,
-      "value": "\"Port\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
-      "kind": "StringLiteral",
-      "offset": 10852,
-      "length": 7,
-      "value": "\"Topic\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
-      "kind": "StringLiteral",
-      "offset": 10892,
-      "length": 8,
-      "value": "\"FrqSec\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
-      "kind": "StringLiteral",
-      "offset": 10926,
-      "length": 11,
-      "value": "\"ConfigUrl\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
-      "kind": "StringLiteral",
-      "offset": 14117,
-      "length": 20,
-      "value": "\"AccidentsUploadUrl\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
-      "kind": "StringLiteral",
-      "offset": 14161,
+      "offset": 11080,
       "length": 9,
       "value": "\"Enabled\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 14212,
+      "offset": 11131,
       "length": 27,
       "value": "\"AccidentsBuffersUploadUrl\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 14278,
+      "offset": 11197,
       "length": 24,
       "value": "\"EnableBufferRawSamples\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 14339,
+      "offset": 11258,
       "length": 22,
       "value": "\"BufferRawSamplesMode\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 17277,
+      "offset": 11321,
+      "length": 26,
+      "value": "\"LiveAccidentsDataChannel\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
+      "kind": "StringLiteral",
+      "offset": 11388,
+      "length": 26,
+      "value": "\"LiveAccidentsDataEnabled\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
+      "kind": "StringLiteral",
+      "offset": 11457,
+      "length": 28,
+      "value": "\"LiveAccidentsDataLimitSecs\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
+      "kind": "StringLiteral",
+      "offset": 15952,
       "length": 15,
       "value": "\"Accelerometer\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 17318,
+      "offset": 15993,
       "length": 11,
       "value": "\"Gyroscope\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 18125,
+      "offset": 16800,
       "length": 8,
       "value": "\"RateHz\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 19065,
+      "offset": 17740,
       "length": 10,
       "value": "\"Disabled\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 19096,
+      "offset": 17771,
       "length": 10,
       "value": "\"Standard\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 19127,
+      "offset": 17802,
       "length": 10,
       "value": "\"Extended\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 19638,
+      "offset": 18313,
       "length": 6,
       "value": "\"Mode\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 19675,
+      "offset": 18350,
       "length": 26,
       "value": "\"HeartbeatsBatchUploadUrl\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 20592,
+      "offset": 19239,
       "length": 9,
       "value": "\"Enabled\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 20629,
-      "length": 13,
-      "value": "\"ScheduleUrl\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
-      "kind": "StringLiteral",
-      "offset": 20666,
+      "offset": 19272,
       "length": 9,
       "value": "\"Content\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 21836,
+      "offset": 20226,
       "length": 8,
       "value": "\"Active\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 21868,
+      "offset": 20258,
       "length": 13,
       "value": "\"Deactivated\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 21901,
+      "offset": 20291,
       "length": 9,
       "value": "\"Deleted\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 21932,
+      "offset": 20322,
       "length": 11,
       "value": "\"Suspended\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 21964,
+      "offset": 20354,
       "length": 10,
       "value": "\"NotFound\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 21994,
+      "offset": 20384,
       "length": 9,
       "value": "\"Unknown\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 22587,
+      "offset": 20977,
       "length": 8,
       "value": "\"Status\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 23129,
+      "offset": 21519,
       "length": 6,
       "value": "\"Logs\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Scopes\/RPScope.swift",
       "kind": "StringLiteral",
-      "offset": 23659,
+      "offset": 22049,
       "length": 9,
       "value": "\"Enabled\""
     },
@@ -41471,23 +41766,86 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
       "kind": "IntegerLiteral",
-      "offset": 474,
+      "offset": 417,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
+      "kind": "IntegerLiteral",
+      "offset": 440,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
       "kind": "IntegerLiteral",
-      "offset": 478,
+      "offset": 458,
+      "length": 1,
+      "value": "3"
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
+      "kind": "IntegerLiteral",
+      "offset": 760,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
+      "kind": "IntegerLiteral",
+      "offset": 764,
       "length": 5,
       "value": "65535"
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
       "kind": "IntegerLiteral",
-      "offset": 675,
+      "offset": 961,
       "length": 1,
       "value": "1"
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
+      "kind": "StringLiteral",
+      "offset": 3455,
+      "length": 6,
+      "value": "\"Type\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
+      "kind": "StringLiteral",
+      "offset": 3482,
+      "length": 6,
+      "value": "\"IMEI\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
+      "kind": "StringLiteral",
+      "offset": 3513,
+      "length": 10,
+      "value": "\"Endpoint\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
+      "kind": "StringLiteral",
+      "offset": 3544,
+      "length": 6,
+      "value": "\"Port\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
+      "kind": "StringLiteral",
+      "offset": 3572,
+      "length": 7,
+      "value": "\"Topic\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/RealTimeData\/RealTimeConfig.swift",
+      "kind": "StringLiteral",
+      "offset": 3612,
+      "length": 8,
+      "value": "\"FrqSec\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/MQTT\/Starscream\/Framer\/FoundationHTTPServerHandler.swift",
@@ -44362,343 +44720,343 @@
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2409,
+      "offset": 2655,
       "length": 6,
       "value": "\"Type\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2441,
+      "offset": 2687,
       "length": 11,
       "value": "\"TimeStart\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2480,
+      "offset": 2726,
       "length": 13,
       "value": "\"Reliability\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2518,
+      "offset": 2764,
       "length": 10,
       "value": "\"Duration\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2557,
+      "offset": 2803,
       "length": 14,
       "value": "\"PureDuration\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2598,
+      "offset": 2844,
       "length": 12,
       "value": "\"SpeedStart\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2636,
+      "offset": 2882,
       "length": 11,
       "value": "\"SpeedStop\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2675,
+      "offset": 2921,
       "length": 13,
       "value": "\"SpeedMedian\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2719,
+      "offset": 2965,
       "length": 16,
       "value": "\"PrevEventSpeed\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2770,
+      "offset": 3016,
       "length": 20,
       "value": "\"AccelerationDirect\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2826,
+      "offset": 3072,
       "length": 21,
       "value": "\"AccelerationLateral\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2884,
+      "offset": 3130,
       "length": 22,
       "value": "\"AccelerationVertical\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 2944,
+      "offset": 3190,
       "length": 23,
       "value": "\"AccelerationDirectEnd\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3006,
+      "offset": 3252,
       "length": 24,
       "value": "\"AccelerationLateralEnd\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3070,
+      "offset": 3316,
       "length": 25,
       "value": "\"AccelerationVerticalEnd\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3122,
+      "offset": 3368,
       "length": 12,
       "value": "\"PointStart\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3159,
+      "offset": 3405,
       "length": 10,
       "value": "\"PointEnd\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3197,
+      "offset": 3443,
       "length": 13,
       "value": "\"RangeDirect\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3239,
+      "offset": 3485,
       "length": 14,
       "value": "\"RangeLateral\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3283,
+      "offset": 3529,
       "length": 15,
       "value": "\"RangeVertical\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3323,
+      "offset": 3569,
       "length": 10,
       "value": "\"Accuracy\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3355,
+      "offset": 3601,
       "length": 7,
       "value": "\"Speed\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3393,
+      "offset": 3639,
       "length": 16,
       "value": "\"SpeedBefore10s\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3440,
+      "offset": 3686,
       "length": 16,
       "value": "\"SpeedBefore20s\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3486,
+      "offset": 3732,
       "length": 15,
       "value": "\"SpeedAfter10s\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3531,
+      "offset": 3777,
       "length": 15,
       "value": "\"SpeedAfter20s\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3578,
+      "offset": 3824,
       "length": 17,
       "value": "\"AccidentTrigger\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 3617,
+      "offset": 3863,
       "length": 4,
       "value": "\"Id\""
     },
     {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPEventPoint.swift",
       "kind": "StringLiteral",
-      "offset": 232,
-      "length": 69,
-      "value": "\"https:\/\/api.telematicssdk.com\/drivingevents\/manage\/v1\/Accidents\/new\""
+      "offset": 3897,
+      "length": 15,
+      "value": "\"SchemaVersion\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/HighFrequencyData\/RPAccidentPoint.swift",
+      "kind": "StringLiteral",
+      "offset": 861,
+      "length": 12,
+      "value": "\"TrackToken\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 334,
-      "length": 75,
-      "value": "\"https:\/\/user.telematicssdk.com\/v2\/internal\/trackingschedule\/{DeviceToken}\""
+      "offset": 235,
+      "length": 74,
+      "value": "\"https:\/\/api.telematicssdk.com\/drivingevents\/manage\/v1\/accidents\/batchnew\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 445,
-      "length": 70,
-      "value": "\"https:\/\/user.telematicssdk.com\/v1\/Internal\/rtdsettings\/{DeviceToken}\""
-    },
-    {
-      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
-      "kind": "StringLiteral",
-      "offset": 546,
+      "offset": 344,
       "length": 68,
       "value": "\"https:\/\/api2.telematicssdk.com\/configs\/v1\/scopes\/sdk\/users\/current\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 651,
+      "offset": 449,
       "length": 72,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/stage\/track\/get_track\/v1\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 760,
+      "offset": 558,
       "length": 84,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/stage\/track\/get_track_origin_dict\/v1\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 883,
+      "offset": 681,
       "length": 82,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/stage\/track\/change_track_origin\/v1\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1002,
+      "offset": 800,
       "length": 74,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/stage\/track\/share_track\/v1\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1112,
+      "offset": 910,
       "length": 79,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/stage\/track\/get_shared_track\/v1\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1227,
+      "offset": 1025,
       "length": 82,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/stage\/track\/get_short_list_page\/v1\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1345,
+      "offset": 1143,
       "length": 93,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/stage\/track\/get_tracks_with_address_by_ids\/v1\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1474,
+      "offset": 1272,
       "length": 76,
       "value": "\"https:\/\/api.telematicssdk.com\/drivingevents\/manage\/v1\/Accidents\/extras\/new\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1584,
+      "offset": 1382,
       "length": 73,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/stage\/tags\/get\/v1\/{param}\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1694,
+      "offset": 1492,
       "length": 76,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/stage\/tags\/remove\/v1\/{param}\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1804,
+      "offset": 1602,
       "length": 73,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/stage\/tags\/add\/v1\/{param}\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 1911,
+      "offset": 1709,
       "length": 79,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/incoming\/incoming\/tags\/activate\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2027,
+      "offset": 1825,
       "length": 81,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/incoming\/incoming\/tags\/deactivate\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2148,
+      "offset": 1946,
       "length": 84,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/incoming\/incoming\/tags\/deactivateall\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2267,
+      "offset": 2065,
       "length": 82,
       "value": "\"https:\/\/mobilesdk.telematicssdk.com\/mobilesdk\/incoming\/incoming\/tags\/get\/{param}\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2392,
+      "offset": 2190,
       "length": 60,
       "value": "\"https:\/\/api2.telematicssdk.com\/heartbeats\/raw\/batch\/upload\""
     },
     {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/RPURLConstants.swift",
       "kind": "StringLiteral",
-      "offset": 2485,
+      "offset": 2283,
       "length": 52,
       "value": "\"https:\/\/api2.telematicssdk.com\/trips\/raw\/v1\/upload\""
     },
@@ -44962,6 +45320,41 @@
       "value": "1"
     },
     {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/AccidentsManager\/RPAccidentsManager.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1153,
+      "length": 2,
+      "value": "10"
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/AccidentsManager\/RPAccidentsManager.swift",
+      "kind": "StringLiteral",
+      "offset": 1309,
+      "length": 36,
+      "value": "\"com.telematicssdk.accidents.upload\""
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/AccidentsManager\/RPAccidentsManager.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1377,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/AccidentsManager\/RPAccidentsManager.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1517,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Managers\/AccidentsManager\/RPAccidentsManager.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1556,
+      "length": 1,
+      "value": "0"
+    },
+    {
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Networking\/MQTT\/CocoaMQTTSocket.swift",
       "kind": "BooleanLiteral",
       "offset": 1528,
@@ -45210,6 +45603,13 @@
       "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Const\/RPConst.swift",
       "kind": "IntegerLiteral",
       "offset": 273,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/gusakovskyso\/Qulix_Projects\/Damoov\/sdk-ios\/TelematicsSDK\/Models\/Const\/RPConst.swift",
+      "kind": "IntegerLiteral",
+      "offset": 316,
       "length": 1,
       "value": "2"
     },

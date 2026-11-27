@@ -4,9 +4,24 @@ All notable changes to this repository are documented here.
 
 ## [3.2.0] - pre-release
 Pre-release for early integration, built on native SDKs that are not published
-yet: TelematicsSDK **7.3.0-rc10** (iOS) and `com.telematicssdk:tracking`
-**4.2.0** (Android). Both ship inside the package; the switch back to the
-public SPM and Maven repositories happens once they are released.
+yet: TelematicsSDK **7.3.0-rc13** (iOS) and `com.telematicssdk:tracking`
+**4.2.0** (Android, build 10). Both ship inside the package; the switch back
+to the public SPM and Maven repositories happens once they are released.
+
+**Changes since the previous 3.2.0 pre-release (7.3.0-rc10 / tracking build 6)**
+- Native SDKs updated to TelematicsSDK 7.3.0-rc13 and tracking 4.2.0 build 10.
+- Breaking (`SdkConfigs`): the live tracking connection parameters moved into
+  `liveTracking.channel`, an `SdkRealTimeChannel` object (`endpoint`, `port`,
+  `imei`, `frqSec`, `topic`, `type`) or `null` until the server sends a
+  complete one. `liveTracking.endpoint`, `.port`, `.imei`, `.frqSec`, `.topic`
+  and `.type` are gone. On Android the empty placeholder values the SDK keeps
+  before then now also read as `null`, the same as on iOS.
+- New in `SdkConfigs.accidents`: live accident data. After an accident the SDK
+  streams real time data through `liveAccidentsDataChannel` for
+  `liveAccidentsDataLimitSecs` seconds (240 by default) when
+  `liveAccidentsDataEnabled` is `true`. Server-driven; nothing to call.
+- No other public API changes in either SDK. The Android SDK also declares
+  `android.hardware.wifi` as an optional feature in its manifest.
 
 **Breaking: new minimum versions — React Native 0.88, Expo SDK 58, Xcode 27**
 - React Native 0.83–0.87 and Expo SDK 55–57 are no longer supported
@@ -30,7 +45,7 @@ public SPM and Maven repositories happens once they are released.
 - The example app moved to React Native 0.88.1.
 
 **Native SDKs**
-- iOS: TelematicsSDK 7.3.0-rc10 is vendored as
+- iOS: TelematicsSDK 7.3.0-rc13 is vendored as
   `ios/Frameworks/TelematicsSDK.xcframework` instead of being pulled with
   `spm_dependency`; CocoaPods embeds it like any other pod framework. The Expo
   config plugin no longer adds the SPM app-target fix to the Podfile, which
@@ -54,7 +69,8 @@ public SPM and Maven repositories happens once they are released.
 - `getSdkConfigs()` returns `SdkConfigs`: the server-side configuration that
   now drives accident detection, heartbeats, live tracking and sensor sampling
   rates (`sensors.accelerometer.rateHz`, `sensors.gyroscope.rateHz`,
-  `accidents.bufferRawSamplesMode`).
+  `accidents.bufferRawSamplesMode`), live tracking and live accident data
+  (`liveTracking.channel`, `accidents.liveAccidentsData*`).
 - `refreshSdkConfig()` asks the SDK to refetch it and resolves a boolean:
   on Android `false` when the device ID is invalid or a refresh was already
   queued within the last minute; on iOS always `true`.

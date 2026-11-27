@@ -63,6 +63,7 @@ import zlib
   @objc final public var speedAccuracy: Swift::Double
   @objc final public var courseAccuracy: Swift::Double
   @objc final public var screenenabled: Swift::Bool
+  @objc final public var deviceBlocked: Swift::Bool
   @objc final public var quantile: TelematicsSDK::RPQuantile?
   @objc override dynamic public init()
   @objc deinit
@@ -512,6 +513,36 @@ import zlib
   @objc public var bufferRawSamplesMode: TelematicsSDK::RPAccidentRawBufferMode {
     get
   }
+  @objc public var liveAccidentsDataChannel: TelematicsSDK::RPSdkRealTimeChannelConfig? {
+    get
+  }
+  @objc(isLiveAccidentsDataEnabled) public var liveAccidentsDataEnabled: Swift::Bool {
+    get
+  }
+  @objc public var liveAccidentsDataLimitSecs: Swift::Int {
+    get
+  }
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc public class RPSdkRealTimeChannelConfig : ObjectiveC::NSObject {
+  @objc public var endpoint: Swift::String {
+    get
+  }
+  @objc public var frqSec: Swift::Int {
+    get
+  }
+  @objc public var imei: Swift::String {
+    get
+  }
+  @objc public var port: Swift::Int {
+    get
+  }
+  @objc public var topic: Swift::String? {
+    get
+  }
+  @objc public var type: Swift::Int {
+    get
+  }
   @objc deinit
 }
 @_hasMissingDesignatedInitializers @objc public class RPSdkSensorsConfig : ObjectiveC::NSObject {
@@ -572,22 +603,7 @@ import zlib
   @objc(isEnabled) public var enabled: Swift::Bool {
     get
   }
-  @objc public var endpoint: Swift::String? {
-    get
-  }
-  @objc public var frqSec: Foundation::NSNumber? {
-    get
-  }
-  @objc public var imei: Swift::String? {
-    get
-  }
-  @objc public var port: Foundation::NSNumber? {
-    get
-  }
-  @objc public var topic: Swift::String? {
-    get
-  }
-  @objc public var type: Foundation::NSNumber? {
+  @objc public var channel: TelematicsSDK::RPSdkRealTimeChannelConfig? {
     get
   }
   @objc deinit
