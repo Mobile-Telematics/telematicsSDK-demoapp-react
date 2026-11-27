@@ -1,6 +1,6 @@
 {
   "name": "react-native-telematics",
-  "version": "3.2.0",
+  "version": "3.2.0-rc.14",
   "description": "React Native wrapper for Telematics SDK",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
@@ -22,7 +22,13 @@
     "!**/__tests__",
     "!**/__fixtures__",
     "!**/__mocks__",
-    "!**/.gradle"
+    "!**/.gradle",
+    "!android/local.properties",
+    "!android/.idea",
+    "!android/.classpath",
+    "!android/.project",
+    "!android/.settings",
+    "!**/xcuserdata"
   ],
   "scripts": {
     "test": "jest",
