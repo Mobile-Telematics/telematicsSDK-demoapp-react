@@ -33,7 +33,7 @@ Pod::Spec.new do |s|
     # node unavailable or version unparsable: skip the check.
   end
 
-  # TEMPORARY (pre-release 3.2.0): TelematicsSDK 7.3.0-rc13 is not published to
+  # TEMPORARY (pre-release 3.2.0): TelematicsSDK 7.3.0-rc14 is not published to
   # the SPM repository yet, so the plugin ships it as a vendored xcframework.
   # When 7.3.0 is released: delete ios/Frameworks, drop the two lines below and
   # restore the spm_dependency block with the released version. Also re-enable

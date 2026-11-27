@@ -4,12 +4,12 @@ All notable changes to this repository are documented here.
 
 ## [3.2.0] - pre-release
 Pre-release for early integration, built on native SDKs that are not published
-yet: TelematicsSDK **7.3.0-rc13** (iOS) and `com.telematicssdk:tracking`
+yet: TelematicsSDK **7.3.0-rc14** (iOS) and `com.telematicssdk:tracking`
 **4.2.0** (Android, build 10). Both ship inside the package; the switch back
 to the public SPM and Maven repositories happens once they are released.
 
 **Changes since the previous 3.2.0 pre-release (7.3.0-rc10 / tracking build 6)**
-- Native SDKs updated to TelematicsSDK 7.3.0-rc13 and tracking 4.2.0 build 10.
+- Native SDKs updated to TelematicsSDK 7.3.0-rc14 and tracking 4.2.0 build 10.
 - Breaking (`SdkConfigs`): the live tracking connection parameters moved into
   `liveTracking.channel`, an `SdkRealTimeChannel` object (`endpoint`, `port`,
   `imei`, `frqSec`, `topic`, `type`) or `null` until the server sends a
@@ -45,7 +45,7 @@ to the public SPM and Maven repositories happens once they are released.
 - The example app moved to React Native 0.88.1.
 
 **Native SDKs**
-- iOS: TelematicsSDK 7.3.0-rc13 is vendored as
+- iOS: TelematicsSDK 7.3.0-rc14 is vendored as
   `ios/Frameworks/TelematicsSDK.xcframework` instead of being pulled with
   `spm_dependency`; CocoaPods embeds it like any other pod framework. The Expo
   config plugin no longer adds the SPM app-target fix to the Podfile, which

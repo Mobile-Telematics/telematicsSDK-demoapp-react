@@ -4,7 +4,7 @@ A React Native wrapper for tracking the person's driving behavior such as speedi
 
 > **3.2.0 is a pre-release.** It is built on native SDKs that are not
 > published yet and ships them inside the package: TelematicsSDK
-> **7.3.0-rc13** on iOS (`ios/Frameworks/TelematicsSDK.xcframework`) and
+> **7.3.0-rc14** on iOS (`ios/Frameworks/TelematicsSDK.xcframework`) and
 > `com.telematicssdk:tracking` **4.2.0** on Android (`android/maven`, see
 > [Getting started > Android](#android), step 2). See
 > [CHANGELOG](CHANGELOG.md) for the API changes.
@@ -21,7 +21,7 @@ A React Native wrapper for tracking the person's driving behavior such as speedi
 | iOS deployment target | 15.1 |
 | Android | Android Gradle Plugin 9 (9.2.1 with React Native 0.88), Gradle 9.4.1, `compileSdk 37`, `minSdk 24` |
 
-- iOS native SDK: `7.3.0-rc13` (vendored xcframework)
+- iOS native SDK: `7.3.0-rc14` (vendored xcframework)
 - Android native SDK: `com.telematicssdk:tracking:4.2.0` (local Maven
   repository in the package)
 
@@ -47,7 +47,7 @@ The Expo config plugin stops `expo prebuild` with an explanatory error on Expo
 SDK older than 58 or on a project that is not scene-based, and the iOS pod
 checks the React Native version.
 
-**Verified for 3.2.0** (TelematicsSDK 7.3.0-rc13, tracking 4.2.0 build 10)
+**Verified for 3.2.0** (TelematicsSDK 7.3.0-rc14, tracking 4.2.0 build 10)
 with Xcode 27.2 (iOS 27.2 simulator) and an Android API 34 emulator:
 
 | Project | iOS | Android |
@@ -658,7 +658,7 @@ pod install
 #### iOS dependency manager notes (CocoaPods + Swift Package Manager)
 
 > **3.2.0 pre-release: skip the manual SPM step below.** TelematicsSDK
-> 7.3.0-rc13 ships inside this package as a vendored xcframework, and CocoaPods
+> 7.3.0-rc14 ships inside this package as a vendored xcframework, and CocoaPods
 > embeds it into the app on `pod install`. Keep `use_frameworks! :linkage =>
 > :dynamic`, but do **not** add the `telematicsSDK-iOS-new-SPM` package to your
 > app target: that would add a second, older copy of TelematicsSDK. If an
